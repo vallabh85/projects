@@ -84,6 +84,8 @@ def display(query: str, language: str) -> str:
         parts.append(f"<h3>{escape(result['message'])}</h3>")
     for card in result["matches"]:
         parts.append(f"<hr><h2>{escape(card['name'])}</h2>")
+        parts.append(f"<p>{escape(', '.join(card['states']))} · "
+                     f"{escape(card['status'])}</p>")
         parts.append(f"<p>{escape(card['why'])}</p>")
         for claim in card["claims"]:
             parts.append(

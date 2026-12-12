@@ -68,6 +68,10 @@ class Assistant:
                 "text": translation, "quote": quote, "chunk_id": row["chunk_id"],
                 "url": row["source_url"], "collected": row["date_scraped"],
             })
+        if warning:
+            evidence = next(c for c in claims if c["section"] == "eligibility"
+                            and c["quote"] == "landholding farmers aged 18 to 59 years")
+            warning += " [" + evidence["chunk_id"][:8] + "]"
         missing = not any(c["section"] == "documents_needed" for c in claims)
         return {
             "scheme_id": hit["scheme_id"], "name": hit["scheme_name"],
@@ -119,7 +123,7 @@ class Assistant:
                 result["mode"] = "local-llm-planned"
             except (ValueError, OSError, TypeError, KeyError):
                 logging.warning("Answer planning unavailable. Keeping retrieval order.")
-        if not enabled and not unique_match(query, TOPICS):
+        if result["mode"] != "local-llm-planned" and not unique_match(query, TOPICS):
             # High E5 scores alone are weak evidence for unrelated prompts.
             keywords = ("insurance", "बीमा", "బీమా", "stipend", "allowance", "fee",
                         "grant", "भत्ता", "शुल्क", "భత్యం", "ఫీజు",
