@@ -1,0 +1,51 @@
+{"group":1,"language":"en","query":"I own two acres in Telangana. Which insurance could support my family if I die?","relevant":["tg-rythu-bima"]}
+{"group":1,"language":"hi","query":"तेलंगाना में मेरी दो एकड़ जमीन है। मेरी मृत्यु पर परिवार को कौन सा बीमा मदद देगा?","relevant":["tg-rythu-bima"]}
+{"group":1,"language":"te","query":"తెలంగాణలో నాకు రెండెకరాల భూమి ఉంది. నేను చనిపోతే నా కుటుంబానికి ఏ బీమా సహాయం అందుతుంది?","relevant":["tg-rythu-bima"]}
+{"group":2,"language":"en","query":"We have a low income in Telangana. Where can we get help with hospital treatment?","relevant":["tg-cheyutha"]}
+{"group":2,"language":"hi","query":"तेलंगाना में कम आय वाले परिवार को अस्पताल के इलाज में कौन मदद करता है?","relevant":["tg-cheyutha"]}
+{"group":2,"language":"te","query":"తెలంగాణలో పేద కుటుంబాలకు ఆసుపత్రి చికిత్స కోసం ఏ పథకం ఉంది?","relevant":["tg-cheyutha"]}
+{"group":3,"language":"en","query":"Our Telangana home uses 175 electricity units a month. Is there help with the bill?","relevant":["tg-gruha-jyothi"]}
+{"group":3,"language":"hi","query":"तेलंगाना के हमारे घर में महीने में 175 यूनिट बिजली लगती है। बिल में राहत मिलेगी?","relevant":["tg-gruha-jyothi"]}
+{"group":3,"language":"te","query":"మా తెలంగాణ ఇంట్లో నెలకు 175 యూనిట్ల కరెంటు వాడుతాం. బిల్లు తగ్గించే పథకం ఉందా?","relevant":["tg-gruha-jyothi"]}
+{"group":4,"language":"en","query":"I have a disability and need a post-matric scholarship in Maharashtra.","relevant":["mh-dbt-10"]}
+{"group":4,"language":"hi","query":"महाराष्ट्र में दिव्यांग छात्रों के लिए मैट्रिक के बाद कौन सी छात्रवृत्ति है?","relevant":["mh-dbt-10"]}
+{"group":4,"language":"te","query":"మహారాష్ట్రలో దివ్యాంగ విద్యార్థులకు పదో తరగతి తర్వాత ఏ స్కాలర్‌షిప్ ఉంది?","relevant":["mh-dbt-10"]}
+{"group":5,"language":"en","query":"My mother served in the army. Can her children get a college admission fee concession?","relevant":["mh-dbt-19"]}
+{"group":5,"language":"hi","query":"मेरी माँ पूर्व सैनिक हैं। बच्चों को कॉलेज प्रवेश शुल्क में छूट मिलती है क्या?","relevant":["mh-dbt-19"]}
+{"group":5,"language":"te","query":"మా అమ్మ మాజీ సైనికురాలు. పిల్లలకు కళాశాల ప్రవేశ రుసుములో రాయితీ ఉందా?","relevant":["mh-dbt-19"]}
+{"group":6,"language":"en","query":"My father was a freedom fighter. Which education concession covers his children?","relevant":["mh-dbt-26"]}
+{"group":6,"language":"hi","query":"मेरे पिता स्वतंत्रता सेनानी थे। उनके बच्चों के लिए शिक्षा में क्या रियायत है?","relevant":["mh-dbt-26"]}
+{"group":6,"language":"te","query":"మా నాన్న స్వాతంత్ర్య సమరయోధుడు. ఆయన పిల్లలకు చదువులో ఏ రాయితీ ఉంది?","relevant":["mh-dbt-26"]}
+{"group":7,"language":"en","query":"I am from Maharashtra and studying at JNU. Which scholarship is specific to my university?","relevant":["mh-dbt-27"]}
+{"group":7,"language":"hi","query":"मैं महाराष्ट्र से हूँ और जेएनयू में पढ़ता हूँ। मेरे विश्वविद्यालय की विशेष छात्रवृत्ति कौन सी है?","relevant":["mh-dbt-27"]}
+{"group":7,"language":"te","query":"నేను మహారాష్ట్ర నుంచి వచ్చి జేఎన్‌యూలో చదువుతున్నాను. మా విశ్వవిద్యాలయానికి ప్రత్యేక ఉపకార వేతనం ఉందా?","relevant":["mh-dbt-27"]}
+{"group":8,"language":"en","query":"I train at a government ITI in the craftsman course. Is there a monthly stipend?","relevant":["mh-dbt-60"]}
+{"group":8,"language":"hi","query":"सरकारी आईटीआई में शिल्पकार प्रशिक्षण के लिए मासिक भत्ता मिलता है क्या?","relevant":["mh-dbt-60"]}
+{"group":8,"language":"te","query":"ప్రభుత్వ ఐటీఐలో క్రాఫ్ట్స్‌మన్ శిక్షణకు నెలవారీ భత్యం ఉందా?","relevant":["mh-dbt-60"]}
+{"group":9,"language":"en","query":"I scored well in maths and physics in class 12. Any subject-specific merit aid?","relevant":["mh-dbt-22"]}
+{"group":9,"language":"hi","query":"बारहवीं में गणित और भौतिकी में अच्छे अंक हैं। इन विषयों के लिए छात्रवृत्ति है?","relevant":["mh-dbt-22"]}
+{"group":9,"language":"te","query":"ఇంటర్‌లో గణితం, భౌతిక శాస్త్రంలో మంచి మార్కులు వచ్చాయి. ఈ సబ్జెక్టులకు స్కాలర్‌షిప్ ఉందా?","relevant":["mh-dbt-22"]}
+{"group":10,"language":"en","query":"What paperwork is listed for Eklavya scholarship?","relevant":["mh-dbt-20"]}
+{"group":10,"language":"hi","query":"एकलव्य छात्रवृत्ति के लिए कौन से कागज चाहिए?","relevant":["mh-dbt-20"]}
+{"group":10,"language":"te","query":"ఏకలవ్య ఉపకార వేతనానికి ఏ పత్రాలు కావాలి?","relevant":["mh-dbt-20"]}
+{"group":11,"language":"en","query":"Which open merit award is for junior college, class eleven or twelve?","relevant":["mh-dbt-32"]}
+{"group":11,"language":"hi","query":"जूनियर कॉलेज की ग्यारहवीं या बारहवीं के लिए कौन सी ओपन मेरिट छात्रवृत्ति है?","relevant":["mh-dbt-32"]}
+{"group":11,"language":"te","query":"జూనియర్ కాలేజీలో 11 లేదా 12 తరగతి చదివేవారికి ఏ ఓపెన్ మెరిట్ స్కాలర్‌షిప్ ఉంది?","relevant":["mh-dbt-32"]}
+{"group":12,"language":"en","query":"Is there vocational training fee reimbursement specifically for Scheduled Tribe students?","relevant":["mh-dbt-16"]}
+{"group":12,"language":"hi","query":"अनुसूचित जनजाति के छात्रों के लिए व्यावसायिक प्रशिक्षण फीस की वापसी होती है?","relevant":["mh-dbt-16"]}
+{"group":12,"language":"te","query":"షెడ్యూల్డ్ తెగ విద్యార్థులకు వృత్తి శిక్షణ ఫీజు తిరిగి ఇస్తారా?","relevant":["mh-dbt-16"]}
+{"group":13,"language":"en","query":"I need vocational training fee support specifically for Scheduled Caste students.","relevant":["mh-dbt-11"]}
+{"group":13,"language":"hi","query":"अनुसूचित जाति के विद्यार्थियों के लिए व्यावसायिक प्रशिक्षण शुल्क की प्रतिपूर्ति योजना बताएं।","relevant":["mh-dbt-11"]}
+{"group":13,"language":"te","query":"షెడ్యూల్డ్ కులాల విద్యార్థులకు వృత్తి శిక్షణ రుసుము తిరిగి ఇచ్చే పథకం ఏది?","relevant":["mh-dbt-11"]}
+{"group":14,"language":"en","query":"We are VJNT students living in our professional college hostel. Which hostel maintenance allowance should we check?","relevant":["mh-dbt-36"]}
+{"group":14,"language":"hi","query":"हम वी जे एन टी छात्र व्यावसायिक कॉलेज के हॉस्टल में रहते हैं। छात्रावास का निर्वाह भत्ता कौन सा है?","relevant":["mh-dbt-36"]}
+{"group":14,"language":"te","query":"మేము వృత్తి కళాశాల హాస్టల్లో ఉండే VJNT విద్యార్థులం. హాస్టల్ నిర్వహణ భత్యం ఏది?","relevant":["mh-dbt-36"]}
+{"group":15,"language":"en","query":"I am an OBC girl in a professional course. Which scheme refunds tuition and exam fees specifically for girls?","relevant":["mh-dbt-44"]}
+{"group":15,"language":"hi","query":"मैं ओबीसी छात्रा हूँ। व्यावसायिक पाठ्यक्रम में लड़कियों को ट्यूशन और परीक्षा शुल्क कौन लौटाता है?","relevant":["mh-dbt-44"]}
+{"group":15,"language":"te","query":"నేను ఓబీసీ విద్యార్థినిని. ప్రొఫెషనల్ కోర్సులో అమ్మాయిలకు ట్యూషన్, పరీక్ష ఫీజు తిరిగి ఇచ్చే పథకం ఏది?","relevant":["mh-dbt-44"]}
+{"group":16,"language":"en","query":"Which DMER scholarship supports minority students studying medicine?","relevant":["mh-dbt-51"]}
+{"group":16,"language":"hi","query":"चिकित्सा पढ़ने वाले अल्पसंख्यक छात्रों को डीएमईआर की कौन सी छात्रवृत्ति मिलती है?","relevant":["mh-dbt-51"]}
+{"group":16,"language":"te","query":"వైద్యం చదివే మైనారిటీ విద్యార్థులకు DMER ఇచ్చే స్కాలర్‌షిప్ ఏది?","relevant":["mh-dbt-51"]}
+{"group":17,"language":"en","query":"I attended a government Vidyaniketan. Is there a scholarship named for my school?","relevant":["mh-dbt-23"]}
+{"group":17,"language":"hi","query":"मैं सरकारी विद्यानिकेतन में पढ़ा हूँ। क्या इस स्कूल के नाम पर छात्रवृत्ति है?","relevant":["mh-dbt-23"]}
+{"group":17,"language":"te","query":"నేను ప్రభుత్వ విద్యానికేతన్‌లో చదివాను. మా పాఠశాల పేరుతో ఉపకార వేతనం ఉందా?","relevant":["mh-dbt-23"]}
