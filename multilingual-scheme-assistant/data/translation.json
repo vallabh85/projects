@@ -1,0 +1,438 @@
+{
+  "parents/Guardian annual income shall be less than or equal to Rs. 2,50,000": {
+    "hi": "माता-पिता या अभिभावक की सालाना आय ₹2,50,000 तक",
+    "te": "తల్లిదండ్రులు లేదా సంరక్షకుల వార్షిక ఆదాయం ₹2,50,000 వరకు"
+  },
+  "Maintenance Allowance": {
+    "hi": "निर्वाह भत्ता",
+    "te": "నిర్వహణ భత్యం"
+  },
+  "maintenance allowance": {
+    "hi": "निर्वाह भत्ता",
+    "te": "నిర్వహణ భత్యం"
+  },
+  "Income Certificate": {
+    "hi": "आय प्रमाणपत्र",
+    "te": "ఆదాయ ధ్రువపత్రం"
+  },
+  "Income certificate": {
+    "hi": "आय प्रमाणपत्र",
+    "te": "ఆదాయ ధ్రువపత్రం"
+  },
+  "Student should be resident of Maharashtra": {
+    "hi": "महाराष्ट्र का निवासी होना चाहिए",
+    "te": "మహారాష్ట్ర నివాసి అయి ఉండాలి"
+  },
+  "The applicant must be a resident of Maharashtra State": {
+    "hi": "महाराष्ट्र का निवासी होना चाहिए",
+    "te": "మహారాష్ట్ర నివాసి అయి ఉండాలి"
+  },
+  "The applicant must be a resident of the Maharashtra State": {
+    "hi": "महाराष्ट्र का निवासी होना चाहिए",
+    "te": "మహారాష్ట్ర నివాసి అయి ఉండాలి"
+  },
+  "Tuition Fees, Exam Fees": {
+    "hi": "ट्यूशन और परीक्षा शुल्क",
+    "te": "ట్యూషన్, పరీక్ష ఫీజులు"
+  },
+  "Tuition Fee and Exam Fees": {
+    "hi": "ट्यूशन और परीक्षा शुल्क",
+    "te": "ట్యూషన్, పరీక్ష ఫీజులు"
+  },
+  "Student should be admitted in professional Course": {
+    "hi": "व्यावसायिक पाठ्यक्रम में प्रवेश लिया हो",
+    "te": "వృత్తి విద్యా కోర్సులో చేరి ఉండాలి"
+  },
+  "fund for Professional course books": {
+    "hi": "व्यावसायिक पाठ्यक्रम की किताबों के लिए सहायता",
+    "te": "వృత్తి విద్యా పుస్తకాలకు సహాయం"
+  },
+  "College Admission Receipt": {
+    "hi": "कॉलेज प्रवेश रसीद",
+    "te": "కళాశాల ప్రవేశ రసీదు"
+  },
+  "Student should belong to SC": {
+    "hi": "अनुसूचित जाति का विद्यार्थी",
+    "te": "షెడ్యూల్డ్ కులానికి చెందిన విద్యార్థి"
+  },
+  "scholarship @ Rs. 300 per month": {
+    "hi": "₹300 प्रतिमाह छात्रवृत्ति",
+    "te": "నెలకు ₹300 ఉపకార వేతనం"
+  },
+  "10th Mark sheet": {
+    "hi": "दसवीं की अंकतालिका",
+    "te": "పదో తరగతి మార్కుల పత్రం"
+  },
+  "Student should be disable. (40% or above)": {
+    "hi": "कम से कम 40% दिव्यांगता",
+    "te": "కనీసం 40% వైకల్యం"
+  },
+  "Disability Certificate": {
+    "hi": "दिव्यांगता प्रमाणपत्र",
+    "te": "వైకల్య ధ్రువపత్రం"
+  },
+  "Admission taken through PPP scheme": {
+    "hi": "पीपीपी योजना के तहत प्रवेश",
+    "te": "పీపీపీ పథకం ద్వారా ప్రవేశం"
+  },
+  "Vocational Training Fee reimbursement": {
+    "hi": "व्यावसायिक प्रशिक्षण शुल्क की प्रतिपूर्ति",
+    "te": "వృత్తి శిక్షణ ఫీజు తిరిగి చెల్లింపు"
+  },
+  "Ration Card": {
+    "hi": "राशन कार्ड",
+    "te": "రేషన్ కార్డు"
+  },
+  "Applicable for ST only": {
+    "hi": "केवल अनुसूचित जनजाति के लिए",
+    "te": "షెడ్యూల్డ్ తెగలకు మాత్రమే"
+  },
+  "Applicable for ST caste only": {
+    "hi": "केवल अनुसूचित जनजाति के लिए",
+    "te": "షెడ్యూల్డ్ తెగలకు మాత్రమే"
+  },
+  "Book Grant 1200 Rs/Annum": {
+    "hi": "किताबों के लिए ₹1,200 सालाना",
+    "te": "పుస్తకాలకు ఏడాదికి ₹1,200"
+  },
+  "Caste Certificate": {
+    "hi": "जाति प्रमाणपत्र",
+    "te": "కుల ధ్రువపత్రం"
+  },
+  "Caste certificate": {
+    "hi": "जाति प्रमाणपत्र",
+    "te": "కుల ధ్రువపత్రం"
+  },
+  "Tuition Fee and Exam Fees As per approved college fee structure": {
+    "hi": "कॉलेज की स्वीकृत दर के अनुसार ट्यूशन और परीक्षा शुल्क",
+    "te": "కళాశాల ఆమోదిత రేట్ల ప్రకారం ట్యూషన్, పరీక్ష ఫీజులు"
+  },
+  "Family annual income limit is RS. > 2,50,000": {
+    "hi": "परिवार की सालाना आय ₹2,50,000 से अधिक",
+    "te": "కుటుంబ వార్షిక ఆదాయం ₹2,50,000 కంటే ఎక్కువ"
+  },
+  "Domicile certificate": {
+    "hi": "अधिवास प्रमाणपत्र",
+    "te": "స్థానికత ధ్రువపత్రం"
+  },
+  "domicile certificate": {
+    "hi": "अधिवास प्रमाणपत्र",
+    "te": "స్థానికత ధ్రువపత్రం"
+  },
+  "Domicile Certificate": {
+    "hi": "अधिवास प्रमाणपत्र",
+    "te": "స్థానికత ధ్రువపత్రం"
+  },
+  "Maintenance allowance is categorized by course duration": {
+    "hi": "कोर्स की अवधि के अनुसार निर्वाह भत्ता",
+    "te": "కోర్సు వ్యవధిని బట్టి నిర్వహణ భత్యం"
+  },
+  "Student should belong to ST Category": {
+    "hi": "अनुसूचित जनजाति के विद्यार्थी",
+    "te": "షెడ్యూల్డ్ తెగకు చెందిన విద్యార్థులు"
+  },
+  "Applicant should be Domicile of Maharashtra": {
+    "hi": "महाराष्ट्र का अधिवास",
+    "te": "మహారాష్ట్ర స్థానికత"
+  },
+  "Candidate should be Domicile of Maharashtra State": {
+    "hi": "महाराष्ट्र का अधिवास",
+    "te": "మహారాష్ట్ర స్థానికత"
+  },
+  "Domicile of Maharashtra": {
+    "hi": "महाराष्ट्र का अधिवास",
+    "te": "మహారాష్ట్ర స్థానికత"
+  },
+  "The trainee should be domicile in Maharashtra": {
+    "hi": "महाराष्ट्र का अधिवास",
+    "te": "మహారాష్ట్ర స్థానికత"
+  },
+  "Tuition Fees": {
+    "hi": "ट्यूशन शुल्क",
+    "te": "ట్యూషన్ ఫీజు"
+  },
+  "students from 11 & 12th class": {
+    "hi": "कक्षा 11 और 12 के विद्यार्थी",
+    "te": "11, 12 తరగతుల విద్యార్థులు"
+  },
+  "Scholarship amount sanction as per Government Rule varies from course to course": {
+    "hi": "सरकारी नियमों के अनुसार राशि कोर्स पर निर्भर है",
+    "te": "ప్రభుత్వ నిబంధనల ప్రకారం మొత్తం కోర్సును బట్టి మారుతుంది"
+  },
+  "Fee receipt": {
+    "hi": "शुल्क की रसीद",
+    "te": "ఫీజు రసీదు"
+  },
+  "Students should be Son/Daughter/Wife/Widow of an EX-SERVICEMAN": {
+    "hi": "पूर्व सैनिक का बेटा, बेटी, पत्नी या विधवा",
+    "te": "మాజీ సైనికుడి కుమారుడు, కుమార్తె, భార్య లేదా వితంతువు"
+  },
+  "Admission Fee 100%": {
+    "hi": "प्रवेश शुल्क का 100%",
+    "te": "ప్రవేశ రుసుములో 100%"
+  },
+  "Eligiblity Certificate": {
+    "hi": "पात्रता प्रमाणपत्र",
+    "te": "అర్హత పత్రం"
+  },
+  "Rs.5000/- for all sanction students": {
+    "hi": "स्वीकृति पाने वाले विद्यार्थियों के लिए ₹5,000",
+    "te": "మంజూరైన విద్యార్థులకు ₹5,000"
+  },
+  "Annual Income Certificate": {
+    "hi": "वार्षिक आय प्रमाणपत्र",
+    "te": "వార్షిక ఆదాయ ధ్రువపత్రం"
+  },
+  "Rs. 100 per month": {
+    "hi": "₹100 प्रति माह",
+    "te": "నెలకు ₹100"
+  },
+  "more than 60% in Maths & Physics": {
+    "hi": "गणित और भौतिकी में 60% से अधिक अंक",
+    "te": "గణితం, భౌతికశాస్త్రంలో 60% కంటే ఎక్కువ మార్కులు"
+  },
+  "Need to get 60% marks in 10th standard": {
+    "hi": "दसवीं में 60% अंक",
+    "te": "పదో తరగతిలో 60% మార్కులు"
+  },
+  "Previous Year Marksheet": {
+    "hi": "पिछले साल की अंकतालिका",
+    "te": "గత సంవత్సరం మార్కుల పత్రం"
+  },
+  "Applicant Must be a Graduate": {
+    "hi": "स्नातक होना चाहिए",
+    "te": "డిగ్రీ పూర్తి చేసి ఉండాలి"
+  },
+  "Rs 250/- Per Month": {
+    "hi": "₹250 प्रति माह",
+    "te": "నెలకు ₹250"
+  },
+  "Bonafide Certificate": {
+    "hi": "बोनाफाइड प्रमाणपत्र",
+    "te": "బోనఫైడ్ ధ్రువపత్రం"
+  },
+  "Applicant must be post graduate": {
+    "hi": "स्नातकोत्तर डिग्री होनी चाहिए",
+    "te": "పీజీ పూర్తి చేసి ఉండాలి"
+  },
+  "Scholarship amount Rs. 750/- per month": {
+    "hi": "₹750 प्रतिमाह छात्रवृत्ति",
+    "te": "నెలకు ₹750 ఉపకార వేతనం"
+  },
+  "Sanction letter": {
+    "hi": "स्वीकृति पत्र",
+    "te": "మంజూరు పత్రం"
+  },
+  "Students should be Son/Daughter/Wife/Widow of freedom fighter": {
+    "hi": "स्वतंत्रता सेनानी का बेटा, बेटी, पत्नी या विधवा",
+    "te": "స్వాతంత్ర్య సమరయోధుని కుమారుడు, కుమార్తె, భార్య లేదా వితంతువు"
+  },
+  "for degree/Pg- Rs 50 per month": {
+    "hi": "डिग्री या पीजी के लिए ₹50 मासिक",
+    "te": "డిగ్రీ లేదా పీజీకి నెలకు ₹50"
+  },
+  "Freedom fighter Certificate": {
+    "hi": "स्वतंत्रता सेनानी प्रमाणपत्र",
+    "te": "స్వాతంత్ర్య సమరయోధుల ధ్రువపత్రం"
+  },
+  "Maharashtrian students who studied in JNU": {
+    "hi": "जेएनयू में पढ़े महाराष्ट्र के विद्यार्थी",
+    "te": "జేఎన్‌యూలో చదివిన మహారాష్ట్ర విద్యార్థులు"
+  },
+  "Scholarship Amount Rs. 8000/- per month": {
+    "hi": "₹8,000 प्रतिमाह छात्रवृत्ति",
+    "te": "నెలకు ₹8,000 ఉపకార వేతనం"
+  },
+  "Food Allowance": {
+    "hi": "भोजन भत्ता",
+    "te": "భోజన భత్యం"
+  },
+  "Applicant must be studying in Class 11 or 12": {
+    "hi": "कक्षा 11 या 12 में पढ़ रहे हों",
+    "te": "11 లేదా 12 తరగతిలో చదువుతూ ఉండాలి"
+  },
+  "INR 50 per month for ten months": {
+    "hi": "दस महीनों तक ₹50 प्रति माह",
+    "te": "పది నెలలు నెలకు ₹50"
+  },
+  "SSC Mark sheet": {
+    "hi": "एसएससी अंकतालिका",
+    "te": "ఎస్సెస్సీ మార్కుల పత్రం"
+  },
+  "Applicant must secure a minimum of 50 % marks in SSC examination": {
+    "hi": "एसएससी परीक्षा में कम से कम 50% अंक",
+    "te": "ఎస్సెస్సీలో కనీసం 50% మార్కులు"
+  },
+  "Beneficial amount provided per month": {
+    "hi": "मासिक सहायता राशि",
+    "te": "నెలవారీ సహాయం"
+  },
+  "Applicant should be belongs to VJNT category": {
+    "hi": "वीजेएनटी वर्ग का आवेदक",
+    "te": "VJNT వర్గానికి చెందిన దరఖాస్తుదారు"
+  },
+  "Eligible V.J.N.T. Applicants are paid maintenance allowance": {
+    "hi": "पात्र वीजेएनटी आवेदकों को निर्वाह भत्ता",
+    "te": "అర్హులైన VJNT దరఖాస్తుదారులకు నిర్వహణ భత్యం"
+  },
+  "Applicant must be taking post matric education": {
+    "hi": "मैट्रिक के बाद पढ़ाई कर रहे हों",
+    "te": "పదో తరగతి తర్వాత చదువుతూ ఉండాలి"
+  },
+  "Tuition fees and Exam Fees reimbursed": {
+    "hi": "ट्यूशन और परीक्षा शुल्क की प्रतिपूर्ति",
+    "te": "ట్యూషన్, పరీక్ష ఫీజుల తిరిగి చెల్లింపు"
+  },
+  "Tuition Fees and Exam Fees reimbursed": {
+    "hi": "ट्यूशन और परीक्षा शुल्क की प्रतिपूर्ति",
+    "te": "ట్యూషన్, పరీక్ష ఫీజుల తిరిగి చెల్లింపు"
+  },
+  "Tuition fees and Exam fees reimbursed": {
+    "hi": "ट्यूशन और परीक्षा शुल्क की प्रतिपूर्ति",
+    "te": "ట్యూషన్, పరీక్ష ఫీజుల తిరిగి చెల్లింపు"
+  },
+  "Applicant should be studying in professional course": {
+    "hi": "व्यावसायिक पाठ्यक्रम में पढ़ रहे हों",
+    "te": "వృత్తి విద్యా కోర్సు చదువుతూ ఉండాలి"
+  },
+  "Maintenance allowance for Applicants staying in college attached Hostel": {
+    "hi": "कॉलेज से जुड़े छात्रावास में रहने वालों को निर्वाह भत्ता",
+    "te": "కళాశాలకు అనుబంధ హాస్టల్లో ఉండేవారికి నిర్వహణ భత్యం"
+  },
+  "Applicants should belong to Vimukta Jatis, Nomadic Tribes or Special Backward Class": {
+    "hi": "विमुक्त जाति, घुमंतू जनजाति या विशेष पिछड़ा वर्ग",
+    "te": "విముక్త జాతులు, సంచార తెగలు లేదా ప్రత్యేక వెనుకబడిన వర్గం"
+  },
+  "Rs. 300 / - per month": {
+    "hi": "₹300 प्रतिमाह",
+    "te": "నెలకు ₹300"
+  },
+  "Applicant should be belongs to OBC category": {
+    "hi": "ओबीसी वर्ग का आवेदक",
+    "te": "ఓబీసీ వర్గానికి చెందిన దరఖాస్తుదారు"
+  },
+  "The applicant must belong to the OBC category": {
+    "hi": "ओबीसी वर्ग का आवेदक",
+    "te": "ఓబీసీ వర్గానికి చెందిన దరఖాస్తుదారు"
+  },
+  "Eligible O.B.C Applicants are paid maintenance allowance": {
+    "hi": "पात्र ओबीसी आवेदकों को निर्वाह भत्ता",
+    "te": "అర్హులైన ఓబీసీ దరఖాస్తుదారులకు నిర్వహణ భత్యం"
+  },
+  "Applicants must be belongs to SBC category": {
+    "hi": "एसबीसी वर्ग का आवेदक",
+    "te": "SBC వర్గానికి చెందిన దరఖాస్తుదారు"
+  },
+  "Eligible SBC Applicants are paid maintenance allowance": {
+    "hi": "पात्र एसबीसी आवेदकों को निर्वाह भत्ता",
+    "te": "అర్హులైన SBC దరఖాస్తుదారులకు నిర్వహణ భత్యం"
+  },
+  "80 % of (Private Institute Course Fee - Government Institute Course fee)": {
+    "hi": "निजी और सरकारी संस्थान की कोर्स फीस के अंतर का 80%",
+    "te": "ప్రైవేటు, ప్రభుత్వ సంస్థల కోర్సు ఫీజుల తేడాలో 80%"
+  },
+  "The annual family income should be less than or equal to RS.2.5 lakh": {
+    "hi": "परिवार की सालाना आय ₹2.5 लाख तक",
+    "te": "కుటుంబ వార్షిక ఆదాయం ₹2.5 లక్షల వరకు"
+  },
+  "100% Tuition and Examination Fees will be reimbursed": {
+    "hi": "ट्यूशन और परीक्षा शुल्क की 100% प्रतिपूर्ति",
+    "te": "ట్యూషన్, పరీక్ష ఫీజుల 100% తిరిగి చెల్లింపు"
+  },
+  "100% fee reimbursement (Tuition fee + Exam fee)": {
+    "hi": "ट्यूशन और परीक्षा शुल्क की 100% प्रतिपूर्ति",
+    "te": "ట్యూషన్, పరీక్ష ఫీజుల 100% తిరిగి చెల్లింపు"
+  },
+  "Family's annual income < Rs.8,00,000": {
+    "hi": "परिवार की सालाना आय ₹8 लाख से कम",
+    "te": "కుటుంబ వార్షిక ఆదాయం ₹8 లక్షల కంటే తక్కువ"
+  },
+  "50% fee reimbursement (tuition fee + exam fee)": {
+    "hi": "ट्यूशन और परीक्षा शुल्क की 50% प्रतिपूर्ति",
+    "te": "ట్యూషన్, పరీక్ష ఫీజుల 50% తిరిగి చెల్లింపు"
+  },
+  "Family's Annual income is less than equal to Rs.8,00,000": {
+    "hi": "परिवार की सालाना आय ₹8 लाख तक",
+    "te": "కుటుంబ వార్షిక ఆదాయం ₹8 లక్షల వరకు"
+  },
+  "Hostel maintenance allowance": {
+    "hi": "छात्रावास निर्वाह भत्ता",
+    "te": "వసతి గృహ నిర్వహణ భత్యం"
+  },
+  "Applicant should belong to Open category": {
+    "hi": "आवेदक ओपन वर्ग का हो",
+    "te": "ఓపెన్ వర్గానికి చెందిన దరఖాస్తుదారు"
+  },
+  "Institute FRA approved fee (Private) – Government Institute approved fee": {
+    "hi": "निजी संस्थान का FRA अनुमोदित शुल्क घटा सरकारी संस्थान का अनुमोदित शुल्क",
+    "te": "ప్రైవేటు సంస్థ FRA ఆమోదిత ఫీజు నుంచి ప్రభుత్వ సంస్థ ఆమోదిత ఫీజు తీసివేయాలి"
+  },
+  "annual income < Rs.8,00,000": {
+    "hi": "वार्षिक आय ₹8 लाख से कम",
+    "te": "వార్షిక ఆదాయం ₹8 లక్షల కంటే తక్కువ"
+  },
+  "Total annual course fee or 5000 whichever amount is less": {
+    "hi": "सालाना कोर्स फीस या ₹5,000 में जो कम हो",
+    "te": "వార్షిక కోర్సు ఫీజు లేదా ₹5,000లో తక్కువది"
+  },
+  "Scholarship Amount Maximum Rs.50,000/- Per Annum": {
+    "hi": "अधिकतम ₹50,000 सालाना छात्रवृत्ति",
+    "te": "ఏడాదికి గరిష్ఠంగా ₹50,000 ఉపకార వేతనం"
+  },
+  "Educational Certificate": {
+    "hi": "शैक्षिक प्रमाणपत्र",
+    "te": "విద్యార్హత పత్రం"
+  },
+  "For students who had taken admission from MBBS": {
+    "hi": "एमबीबीएस में प्रवेश लेने वाले विद्यार्थी",
+    "te": "ఎంబీబీఎస్‌లో చేరిన విద్యార్థులు"
+  },
+  "Total annual course fee or Rs.50,000 whichever amount is less": {
+    "hi": "सालाना कोर्स फीस या ₹50,000 में जो कम हो",
+    "te": "వార్షిక కోర్సు ఫీజు లేదా ₹50,000లో తక్కువది"
+  },
+  "Total annual course fee is Rs. 50,000, whichever amount is less": {
+    "hi": "सालाना कोर्स फीस या ₹50,000 में जो कम हो",
+    "te": "వార్షిక కోర్సు ఫీజు లేదా ₹50,000లో తక్కువది"
+  },
+  "School leaving Certificate": {
+    "hi": "स्कूल छोड़ने का प्रमाणपत्र",
+    "te": "పాఠశాల విడిచిన ధ్రువపత్రం"
+  },
+  "Applicant should have Nationality of India": {
+    "hi": "भारतीय नागरिकता आवश्यक",
+    "te": "భారత పౌరసత్వం ఉండాలి"
+  },
+  "100 % of Tuition Fees and 100 % of Exam Fee": {
+    "hi": "ट्यूशन और परीक्षा शुल्क का 100%",
+    "te": "ట్యూషన్, పరీక్ష ఫీజుల్లో 100%"
+  },
+  "Stipend 500/- Rs per month": {
+    "hi": "₹500 प्रति माह का वजीफा",
+    "te": "నెలకు ₹500 శిక్షణ భత్యం"
+  },
+  "low-income group households and ration card holders": {
+    "hi": "कम आय वाले परिवार और राशन कार्ड धारक",
+    "te": "తక్కువ ఆదాయ కుటుంబాలు, రేషన్ కార్డుదారులు"
+  },
+  "free electricity up to 200 units per month": {
+    "hi": "महीने में 200 यूनिट तक मुफ्त बिजली",
+    "te": "నెలకు 200 యూనిట్ల వరకు ఉచిత విద్యుత్"
+  },
+  "Economically backward sections": {
+    "hi": "आर्थिक रूप से पिछड़े वर्ग",
+    "te": "ఆర్థికంగా వెనుకబడిన వర్గాలు"
+  },
+  "free corporate medical treatment": {
+    "hi": "निःशुल्क कॉर्पोरेट अस्पताल उपचार",
+    "te": "కార్పొరేట్ ఆసుపత్రిలో ఉచిత చికిత్స"
+  },
+  "landholding farmers aged 18 to 59 years": {
+    "hi": "18 से 59 वर्ष के जमीन वाले किसान",
+    "te": "18 నుంచి 59 ఏళ్ల వయస్సు గల భూమి ఉన్న రైతులు"
+  },
+  "Rs. 5.00 lakh is paid to the designated nominee": {
+    "hi": "नामित व्यक्ति को ₹5 लाख का भुगतान",
+    "te": "నామినీకి ₹5 లక్షల చెల్లింపు"
+  }
+}

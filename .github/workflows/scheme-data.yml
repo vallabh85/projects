@@ -33,7 +33,7 @@ jobs:
       - name: Install CPU retrieval dependencies
         run: |
           python -m pip install 'torch>=2.6,<3' --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install -e '.[search]'
+          python -m pip install -e '.[search,app]'
       - name: Check multilingual FAISS retrieval
         env:
           HF_HUB_DISABLE_XET: '1'
@@ -41,8 +41,29 @@ jobs:
           OMP_NUM_THREADS: '2'
         run: |
           python scripts/check_search.py
+          python -m unittest discover -s tests -v
+          python -m scheme_assistant.search --build
+          python scripts/audit_answers.py
           python -m scheme_assistant.evaluate
       - uses: actions/upload-artifact@v4
         with:
           name: retrieval-results
           path: multilingual-scheme-assistant/evaluation/runs/*.jsonl
+
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check image and local HTTP endpoints
+        working-directory: multilingual-scheme-assistant
+        run: |
+          docker build -t atlas .
+          docker run -d --name atlas -p 127.0.0.1:7860:7860 -e HF_HUB_OFFLINE=1 atlas
+          trap 'docker logs atlas' EXIT
+          curl --retry 30 --retry-delay 2 --retry-connrefused -fsS http://127.0.0.1:7860/health
+          curl -fsS http://127.0.0.1:7860/ui/ > /dev/null
+          curl -fsS http://127.0.0.1:7860/ask -H 'Content-Type: application/json' \
+            -d '{"query":"Farmer insurance in Telangana"}' | grep -q 'Rythu Bima'

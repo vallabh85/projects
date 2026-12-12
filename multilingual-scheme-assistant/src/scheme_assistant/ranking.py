@@ -8,6 +8,7 @@ from transformers import AutoModelForSequenceClassification, AutoTokenizer
 from .retrieval import passage
 
 RANKER = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
+RANKER_REVISION = "1427fd652930e4ba29e8149678df786c240d8825"
 STATES = {
     "Telangana": ("telangana", "तेलंगाना", "తెలంగాణ"),
     "Maharashtra": ("maharashtra", "महाराष्ट्र", "మహారాష్ట్ర"),
@@ -39,9 +40,9 @@ def filtered(query: str, hits: list[dict], state: str | None = None,
 @lru_cache(maxsize=1)
 def pair_model() -> tuple:
     """Load only when reranking is requested."""
-    return (AutoTokenizer.from_pretrained(RANKER),
+    return (AutoTokenizer.from_pretrained(RANKER, revision=RANKER_REVISION),
             AutoModelForSequenceClassification.from_pretrained(
-                RANKER, use_safetensors=True
+                RANKER, revision=RANKER_REVISION, use_safetensors=True
             ).eval())
 
 

@@ -22,6 +22,10 @@ class Settings(BaseModel):
     vector_store: Literal["faiss", "chroma"] = "faiss"
     top_k: int = Field(default=5, ge=1, le=100)
     crawl_delay: float = Field(default=4, ge=2, le=3600, allow_inf_nan=False)
+    ollama_model: str = "off"
+    ollama_url: str = "http://127.0.0.1:11434"
+    min_score: float = Field(default=0.78, ge=-1, le=1)
+    use_reranker: bool = False
     llm_api_key: SecretStr | None = Field(default=None, repr=False, exclude=True)
 
 

@@ -1,0 +1,10 @@
+*
+!pyproject.toml
+!requirements.txt
+!src/
+!src/scheme_assistant/
+!src/scheme_assistant/*.py
+!data/
+!data/seeds/
+!data/seeds/schemes.jsonl
+!data/translation.json
