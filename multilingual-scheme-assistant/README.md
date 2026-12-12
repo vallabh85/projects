@@ -1,86 +1,118 @@
-# Multilingual Government Scheme Assistant
+# Scheme Atlas
 
-**Phase 3 · Multilingual passage search**
+**A multilingual government scheme assistant with traceable evidence**
 
-This Python project searches Indian government scheme excerpts in English, Hindi and Telugu. There is no eligibility engine yet. All included entries are partial. Verify requirements on the official portal before applying.
+[![Application checks](https://github.com/vallabh85/projects/actions/workflows/scheme-data.yml/badge.svg?branch=main)](https://github.com/vallabh85/projects/actions/workflows/scheme-data.yml)
 
-## Run locally
+A farmer asks a question in Telugu. The source document is in English. Can we surface the relevant scheme, explain the criteria and show exactly where each statement came from?
 
-Download the repository ZIP, extract it and open the multilingual-scheme-assistant folder in VS Code. Use Python 3.11 or 3.12. From PowerShell run the following commands. Skip the copy step if you already have a local .env.
+Scheme Atlas searches official excerpts in English, Hindi and Telugu. It returns up to three possible matches, separates eligibility conditions from benefits and documents, and links every excerpt to its official page. Use it as an educational prototype. **All 51 records are partial. Verify eligibility, current rules and required documents with the responsible department.**
+
+[Quick start](#quick-start) · [Evaluation](evaluation/README.md) · [Deployment](docs/DEPLOY.md) · [Interview notes](docs/INTERVIEW.md) · [Contributing](CONTRIBUTING.md)
+
+## Demo
+
+Try **తెలంగాణలో రైతులకు బీమా పథకం ఉందా?** or **महाराष्ट्र में दिव्यांग छात्रों के लिए छात्रवृत्ति है?**. The browser shows original evidence alongside translations. Click the short citation ID to open the source. The API includes the full chunk ID and collection date.
+
+<!-- Demo GIF placeholder: replace with ![Telugu search, evidence and portal link](docs/demo.gif) after recording a synthetic session. -->
+
+| Search example | What to inspect |
+| --- | --- |
+| I am a farmer in Telangana. Is there life insurance for farmers? | Look for Rythu Bima and compare the age condition with the original quote. |
+| I am a 70-year-old farmer in Telangana. | Check the age warning attached to the cited condition. |
+| Write a cake recipe | Check the fallback message and official portal link. |
+
+## Quick start
+
+Use Python 3.11 or 3.12. The checks use Python 3.12 and CPU inference. Clone the repository or [download the ZIP](https://github.com/vallabh85/projects/archive/refs/heads/main.zip).
 
 ```powershell
+git clone https://github.com/vallabh85/projects.git
+cd projects/multilingual-scheme-assistant
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -e .
-Copy-Item .env.example .env
-.\.venv\Scripts\python.exe -m scheme_assistant
+.\.venv\Scripts\python.exe -m pip install -e ".[search,app]"
 .\.venv\Scripts\python.exe -m scheme_assistant.prepare
+.\.venv\Scripts\python.exe -m scheme_assistant.search --build
+.\.venv\Scripts\python.exe -m uvicorn scheme_assistant.web:app --port 7860 --no-access-log
 ```
 
-On Linux or macOS use `python3 -m venv .venv`, `source .venv/bin/activate`, `python -m pip install -e .`, then `python -m scheme_assistant.prepare`. Settings are optional. The offline command needs no API key, GPU or website connection once packages are installed.
+On Linux or macOS use `python3 -m venv .venv`, then `source .venv/bin/activate` and use `python` for the remaining commands. Run from this folder so relative paths resolve. First setup downloads PyTorch and the public E5 model. No API key is required.
 
-## Search with multilingual E5 and FAISS
-
-After preparing the passages, run these commands from the same folder. The optional search dependencies include PyTorch. The first build downloads a public model from Hugging Face. No LLM key is used.
+Open [Gradio](http://127.0.0.1:7860/ui/) or [FastAPI docs](http://127.0.0.1:7860/docs). For the Docker path see the [deployment guide](docs/DEPLOY.md).
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -e ".[search]"
-.\.venv\Scripts\python.exe -m scheme_assistant.search --build
-.\.venv\Scripts\python.exe -m scheme_assistant.search
+$body = @{query="I am a farmer in Telangana looking for insurance"; language="en"} | ConvertTo-Json
+Invoke-RestMethod -Uri http://127.0.0.1:7860/ask -Method Post -ContentType "application/json" -Body $body | ConvertTo-Json -Depth 8
 ```
 
-Paste one question per line into the interactive prompt. Press Enter on an empty line to quit. Use fictional situations. Avoid identity numbers, contact information and private application details. Queries are embedded locally. A query passed on the command line may remain in shell history.
+Use `GET /health` for liveness. POST `/ask` accepts a 1–500 character query and an optional language code (en, hi, te). Omit the code for script detection. Passing identifiers or bank details is unnecessary.
 
-- I am a farmer in Telangana. Is there life insurance for farmers?
-- मैं तेलंगाना का किसान हूँ। क्या किसानों के लिए जीवन बीमा है?
-- నేను తెలంగాణ రైతును. రైతులకు జీవిత బీమా ఉందా?
+## Architecture
 
-For a single machine-readable response, use the following command with the virtual environment active.
+```mermaid
+flowchart TD
+  A[Official pages and PDFs] --> B[Curated facts and source checks]
+  B --> C[Section windows and E5 vectors]
+  C --> D[(FAISS exact index)]
+  E[Gradio or FastAPI] --> F[Detect language]
+  F --> G{Ollama enabled?}
+  G -->|Yes| H[English translation and JSON profile]
+  G -->|No| I[Direct multilingual query]
+  I --> J[Score passages]
+  H --> J
+  D --> J
+  J --> K[State and topic filter]
+  K --> L[Optional cross-encoder]
+  L --> M{Enough evidence?}
+  M -->|No| N[Uncertain reply and portal]
+  M -->|Yes| O[Select evidence and localize claims]
+  O --> P[Original quotes and links]
+```
+
+- **Retrieval.** [Multilingual E5 small](https://huggingface.co/intfloat/multilingual-e5-small) encodes 384-dimensional unit vectors. FAISS IndexFlatIP computes exact cosine rankings. The index manifest binds the model revision, row order and index bytes to avoid stale citations. Only load trusted local artifacts.
+- **Filters.** State and program topic narrow the candidates. A person's social category is distinct from a program topic. We do not automatically exclude someone on the basis of a predicted caste or income.
+- **Generation.** Direct mode uses extractive answers and a [translation dictionary](data/translation.json) covering the 109 distinct seed excerpts. The optional local model translates questions, extracts a strict profile and generates a constrained answer plan. Code binds claims to known passages. It cannot add a new benefit or an invented URL. A missing document list means unknown.
+- **Abstention.** Weak matches fall back to [myScheme](https://www.myscheme.gov.in/). The default 0.78 similarity cutoff and vocabulary gate are heuristics. Cosine similarity is not eligibility probability. The baseline CLI shows raw neighbors without these protections.
+
+Copy `.env.example` to `.env` once if you need overrides. Set `USE_RERANKER=true` to load the [mMARCO reranker](https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1). Set `OLLAMA_MODEL=qwen2.5:3b` only after [starting Ollama](docs/DEPLOY.md). Model weights are excluded from Git.
+
+## Dataset
+
+[51 starter entries](data/seeds/schemes.jsonl) contain 150 passages from 50 source URLs. There are 48 [MahaDBT](https://mahadbt.maharashtra.gov.in/) education listings, including department variants, two [Telangana initiatives](https://www.telangana.gov.in/government-initiatives/) and one entry from [Telangana's 2026 report, section 5.8.2](https://www.telangana.gov.in/wp-content/uploads/2026/08/Socio-Economic-Outlook-2026.pdf). Collection dates describe when the indexed source excerpts were read. They do not certify that a benefit is still available.
+
+Run `python -m scheme_assistant.prepare --fetch` only after reviewing portal terms. The optional downloader checks robots.txt, waits at least four seconds by default, skips unsupported policies and PDFs, and stops a host on errors. It strips navigation and scripts and records source drift in `data/processed/audit.jsonl`. Audit failures need manual review. PDFs and dynamic pages require separate inspection. The included data was curated from official excerpts, not produced by a verified full live crawl.
+
+## Results
+
+[Reproducible retrieval run](https://github.com/vallabh85/projects/actions/runs/49005508410) · [Summary CSV](evaluation/results/summary.csv) · [Per-question rankings](evaluation/results/top5.jsonl)
+
+| Retrieval variant | Recall@1 | Recall@3 | Recall@5 | MRR |
+| --- | ---: | ---: | ---: | ---: |
+| E5 and FAISS | 86.27% | 96.08% | 98.04% | 0.9110 |
+| **With metadata filtering** | **90.20%** | **98.04%** | **98.04%** | **0.9322** |
+| With filtering and cross-encoder | 82.35% | 94.12% | 98.04% | 0.8864 |
+
+The filter ranked the intended scheme first for **46/51** prompts. Reranking reduced this to **42/51**, so it is optional. Filtered Recall@1 was 16/17 in English, 16/17 in Hindi and 14/17 in Telugu. These are 17 synthetic scenarios translated into three languages. They were used to choose defaults, not independently held out. One Telugu disability question ranked the correct entry 24th.
+
+The [chunk experiment](evaluation/README.md) found the same Recall@5 for 6, 10 and 128 words. A 128-word cap preserves all original excerpts in 150 passages, compared with 208 passages at six words. Revisit this decision on full guidelines.
+
+**End-to-end check.** In [direct mode](https://github.com/vallabh85/projects/actions/runs/49006303425), the app answered 46 questions and abstained on five. The intended entry appeared among the displayed cards for **45 of 51** questions. All 362 displayed claims matched their stored citations. This is an attribution check. See the [18-claim spot check](evaluation/results/claim-review.jsonl) for examples of missing context.
+
+## Reproduce the checks
+
+With the virtual environment active and default index built:
 
 ```bash
-python -m scheme_assistant.search --top-k 3 --json "Which scheme covers farmers in Telangana?"
+python -m unittest discover -s tests -v
+python scripts/check_search.py
+python scripts/audit_answers.py
+python -m scheme_assistant.evaluate
 ```
 
-Each result includes the original excerpt, source URL, scheme ID, chunk ID, review status, rank and cosine similarity. Verify the entire section on the official website. **Even an unrelated question will return neighbors.** The baseline cannot decide eligibility or abstain reliably. It performs no translation, profile extraction, filtering, reranking or answer generation. Several passages may refer to the same scheme.
+The evaluation downloads the optional cross-encoder. Scripts write evaluation details under `evaluation/runs/`. See [labeling and error analysis](evaluation/README.md). Use `python scripts/local_model.py` only with Ollama configured.
 
-### Why this baseline works
+## Limitations and next experiments
 
-1. [embeddings.py](src/scheme_assistant/embeddings.py) follows [multilingual E5](https://huggingface.co/intfloat/multilingual-e5-small) by adding `query: ` or `passage: ` before tokenization. The model maps text into a shared multilingual space. We average token vectors while ignoring padding and scale the result to length one. Inputs above 512 model tokens are rejected to avoid losing conditions.
-2. [retrieval.py](src/scheme_assistant/retrieval.py) adds the scheme name, location and section to each short excerpt for context. It uses FAISS IndexFlatIP to check every vector. For unit vectors the inner product equals cosine similarity. At this scale an exact search gives a straightforward baseline without approximation error. The score measures similarity, not the chance of qualifying.
-3. [search.py](src/scheme_assistant/search.py) loads the saved index and checks the model revision, file hashes and row count. The order of the JSONL rows determines which passage and URL belong to each vector. Rebuild after changing a corpus. Only load trusted local builds.
+The source set is small and concentrated in two states. Conditions, exclusions, dates and paperwork are incomplete. A relevant scheme is not an approval. The explicit age warning covers only the stored Rythu Bima condition. Mixed-language Latin text can need manual language selection. Hindi and Telugu translations need fluent review, especially for sensitive categories. The demo has no authentication or rate limiting and must not handle personal applications.
 
-The default input is `data/chunks/words-128-overlap-12.jsonl`. Use the same `--corpus` option when building and searching a different file. Each stem gets a separate directory in `artifacts/`. Override it with `--index` if two input files have the same name. The 128-word setting is provisional.
-
-Run `python scripts/check_search.py` to build a temporary index, reload it, print three rankings and check stale input rejection. This is a smoke check. Recall and MRR require an independently labeled question set.
-
-### One observed failure mode
-
-In [the CPU run](https://github.com/vallabh85/projects/actions/runs/49001813306), the farmer-insurance prompt ranked the Rythu Bima eligibility excerpt first in all three languages. Its benefit excerpt only appeared in the top three for Telugu. In English the next result was Cheyutha at 0.8592, close to Rythu Bima at 0.8618. The shared state name may contribute to that near-tie. The observation is a reason to test hard negatives, such as different schemes from the same state, before choosing a confidence threshold.
-
-## Inspect the output
-
-- [Seed records](data/seeds/schemes.jsonl) contain one JSON object per line. The stable IDs identify portal entries, including separate department variants. The collection date refers to reading indexed official excerpts. It does not establish that a scheme is active.
-- `data/processed/schemes.jsonl` contains validated records. An empty documents list means the excerpt did not establish a document requirement. Even a nonempty list can be incomplete.
-- `data/chunks/words-64-overlap-12.jsonl` and its 128 and 256 counterparts hold passage text, metadata, word offsets, original URLs and content-based IDs. Join to the processed record by scheme ID, source ID and section for the exact quotation and locator. The word limit applies to evidence, excluding the title. Word counts are different from model tokens.
-- Run `python -m scheme_assistant --schema` to display the data contract. Use `python -m scheme_assistant --validate one.json` for a single record.
-
-### Collection and review
-
-The sample is skewed toward education in Maharashtra. It includes 48 [MahaDBT](https://mahadbt.maharashtra.gov.in/) listings, two entries from the [Telangana initiatives page](https://www.telangana.gov.in/government-initiatives/) and one from [Telangana's 2026 report, section 5.8.2](https://www.telangana.gov.in/wp-content/uploads/2026/08/Socio-Economic-Outlook-2026.pdf). Each record carries the direct source URL. Source wording, including occasional spelling inconsistencies, is retained. Scope tags are provisional. A state's scholarship implementation may differ from a national program.
-
-Run `python -m scheme_assistant.prepare --fetch` to request refreshed copies of the listed HTML pages. Check site terms before running. Use one process. It consults robots.txt, waits at least four seconds by default between requests to a host, honors longer delays and stops that host on errors. It skips redirects, missing or unsupported policies, PDFs and unapproved hosts. Static HTML only. No login, form submission or JavaScript rendering.
-
-The optional run stores dated snapshots and extracted text under `data/raw/`. Examine `data/processed/audit.jsonl` for each quote. A match only proves the words appear on the page. A changed page, encoding issue or dynamic content can cause a miss. Confirm the correct section manually, including tables, footnotes and exceptions. Review PDFs separately using their section locators. Never enable a record solely because its quotes match.
-
-To expand, copy the seed file to a local working file. Read the complete official guidelines, add all conditions, exclusions, amounts, document requirements and dates with source references. Validate geographic reach and whether applications are open. Check the normalized English text against the original. Mark an entry reviewed only after these checks. Run `python -m scheme_assistant.prepare --input working.jsonl --reviewed-only` to select reviewed entries. The included seed file should fail this gate. Keep training examples fictional and exclude user profiles, identity numbers and API keys from Git.
-
-### How the code works
-
-1. [config.py](src/scheme_assistant/config.py) reads process settings before local defaults. [schema.py](src/scheme_assistant/schema.py) rejects duplicate references, missing evidence, future dates and unapproved sources.
-2. [collect.py](src/scheme_assistant/collect.py) keeps downloaded pages separate from curated facts. It removes scripts and navigation and collapses spaces. Preserve words such as “except”, income limits, currency and original-language text.
-3. [prepare.py](src/scheme_assistant/prepare.py) normalizes Unicode, removes duplicate quotes within a source and section, and splits long text with a sliding window. No chunk mixes schemes. A 64-word window with 12 words of overlap advances 52 words at a time.
-
-### Practice
-
-Run `python -m scheme_assistant.prepare --sizes 6 --overlap 2`. Find tg-rythu-bima in the new output. Compare offsets 0 and 4 in the eligibility section. Which two words occur in both windows? Tiny windows are only for inspecting the mechanics.
-
-For the later size experiment, collect longer complete sections first. The short seed excerpts fit within 64 words, so the three default settings cannot demonstrate a meaningful accuracy difference. Compare sizes on the same reviewed questions and report results separately by language. Verify local phrasing and translations with fluent speakers. No retrieval or faithfulness scores have been measured.
+Next, collect full central and Telangana scheme guidelines, maintain a dated review queue, test unanswerable and dialect queries, and calibrate abstention on a development split. Run a blind evaluation of translated claim support before changing the default model.
