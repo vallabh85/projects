@@ -5,9 +5,11 @@ import logging
 
 from .config import Settings
 from .language import Language, Plan, detect, extract, structured
-from .ranking import TOPICS, distinct, filtered, rerank, unique_match
+from .ranking import STATES, TOPICS, distinct, filtered, rerank, unique_match
 from .retrieval import Retriever
 
+# Telangana Socio Economic Outlook 2026, section 5.8.2 (see source URL in seed).
+ALIASES = {"tg-rythu-bima": "Farmers Group Life Insurance Scheme"}
 PORTAL = "https://www.myscheme.gov.in/"
 COPY = {
     "en": {
@@ -90,10 +92,12 @@ class Assistant:
         result = {"language": lang, "notice": copy["notice"], "portal": PORTAL,
                   "message": copy["unsure"], "matches": [], "mode": "direct"}
         profile, enabled = extract(query, self.cfg)
-        search = profile.english
+        search = profile.english if detect(query) != "en" else query
         result["mode"] = "local-llm" if enabled else "direct"
         raw = self.engine.search(search, len(self.engine.rows))
-        hits = filtered(search, raw, profile.state, profile.topic)
+        state = unique_match(query, STATES) or profile.state
+        topic = unique_match(query, TOPICS) or profile.topic
+        hits = filtered(search, raw, state, topic)
         hits = [h for h in hits if h["score"] >= self.cfg.min_score]
         if not hits:
             return result
@@ -105,11 +109,14 @@ class Assistant:
             try:
                 plan = structured(
                     self.cfg, Plan,
-                    "Plan a cautious answer. Select only a supplied scheme ID or null. "
-                    "Use relevant=false if no excerpt addresses the question. "
-                    "Pick the section to explain first. Never determine eligibility.",
+                    "Choose a focus_id from the supplied IDs. Set relevant=true if an "
+                    "excerpt is useful for the user, even if it only partly answers "
+                    "the question. Set relevant=false for unrelated requests. Choose "
+                    "which section to explain first. Never determine eligibility.",
                     {"question": search, "evidence": [
                         {"id": h["scheme_id"], "title": h["scheme_name"],
+                         "alias": ALIASES.get(h["scheme_id"]),
+                         "states": h["states"], "topics": h["categories"],
                          "quotes": [x["text"] for x in self.by_scheme[h["scheme_id"]]]}
                         for h in candidates
                     ]},
