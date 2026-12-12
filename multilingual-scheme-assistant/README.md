@@ -1,8 +1,8 @@
 # Multilingual Government Scheme Assistant
 
-**Phase 2 · Building a traceable retrieval dataset**
+**Phase 3 · Multilingual passage search**
 
-This Python project prepares Indian government scheme excerpts for later search in English, Hindi and Telugu. There is no eligibility engine yet. All included entries are partial. Verify requirements on the official portal before applying.
+This Python project searches Indian government scheme excerpts in English, Hindi and Telugu. There is no eligibility engine yet. All included entries are partial. Verify requirements on the official portal before applying.
 
 ## Run locally
 
@@ -17,6 +17,44 @@ Copy-Item .env.example .env
 ```
 
 On Linux or macOS use `python3 -m venv .venv`, `source .venv/bin/activate`, `python -m pip install -e .`, then `python -m scheme_assistant.prepare`. Settings are optional. The offline command needs no API key, GPU or website connection once packages are installed.
+
+## Search with multilingual E5 and FAISS
+
+After preparing the passages, run these commands from the same folder. The optional search dependencies include PyTorch. The first build downloads a public model from Hugging Face. No LLM key is used.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e ".[search]"
+.\.venv\Scripts\python.exe -m scheme_assistant.search --build
+.\.venv\Scripts\python.exe -m scheme_assistant.search
+```
+
+Paste one question per line into the interactive prompt. Press Enter on an empty line to quit. Use fictional situations. Avoid identity numbers, contact information and private application details. Queries are embedded locally. A query passed on the command line may remain in shell history.
+
+- I am a farmer in Telangana. Is there life insurance for farmers?
+- मैं तेलंगाना का किसान हूँ। क्या किसानों के लिए जीवन बीमा है?
+- నేను తెలంగాణ రైతును. రైతులకు జీవిత బీమా ఉందా?
+
+For a single machine-readable response, use the following command with the virtual environment active.
+
+```bash
+python -m scheme_assistant.search --top-k 3 --json "Which scheme covers farmers in Telangana?"
+```
+
+Each result includes the original excerpt, source URL, scheme ID, chunk ID, review status, rank and cosine similarity. Verify the entire section on the official website. **Even an unrelated question will return neighbors.** The baseline cannot decide eligibility or abstain reliably. It performs no translation, profile extraction, filtering, reranking or answer generation. Several passages may refer to the same scheme.
+
+### Why this baseline works
+
+1. [embeddings.py](src/scheme_assistant/embeddings.py) follows [multilingual E5](https://huggingface.co/intfloat/multilingual-e5-small) by adding `query: ` or `passage: ` before tokenization. The model maps text into a shared multilingual space. We average token vectors while ignoring padding and scale the result to length one. Inputs above 512 model tokens are rejected to avoid losing conditions.
+2. [retrieval.py](src/scheme_assistant/retrieval.py) adds the scheme name, location and section to each short excerpt for context. It uses FAISS IndexFlatIP to check every vector. For unit vectors the inner product equals cosine similarity. At this scale an exact search gives a straightforward baseline without approximation error. The score measures similarity, not the chance of qualifying.
+3. [search.py](src/scheme_assistant/search.py) loads the saved index and checks the model revision, file hashes and row count. The order of the JSONL rows determines which passage and URL belong to each vector. Rebuild after changing a corpus. Only load trusted local builds.
+
+The default input is `data/chunks/words-128-overlap-12.jsonl`. Use the same `--corpus` option when building and searching a different file. Each stem gets a separate directory in `artifacts/`. Override it with `--index` if two input files have the same name. The 128-word setting is provisional.
+
+Run `python scripts/check_search.py` to build a temporary index, reload it, print three rankings and check stale input rejection. This is a smoke check. Recall and MRR require an independently labeled question set.
+
+### One observed failure mode
+
+In [the CPU run](https://github.com/vallabh85/projects/actions/runs/49001813306), the farmer-insurance prompt ranked the Rythu Bima eligibility excerpt first in all three languages. Its benefit excerpt only appeared in the top three for Telugu. In English the next result was Cheyutha at 0.8592, close to Rythu Bima at 0.8618. The shared state name may contribute to that near-tie. The observation is a reason to test hard negatives, such as different schemes from the same state, before choosing a confidence threshold.
 
 ## Inspect the output
 
