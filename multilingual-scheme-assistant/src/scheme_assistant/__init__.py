@@ -1,0 +1,1 @@
+"""Multilingual Government Scheme Assistant."""
