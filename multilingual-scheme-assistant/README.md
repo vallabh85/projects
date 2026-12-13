@@ -12,7 +12,7 @@ Scheme Atlas searches official excerpts in English, Hindi and Telugu. It returns
 
 ## Demo
 
-Try **తెలంగాణలో రైతులకు బీమా పథకం ఉందా?** or **महाराष्ट्र में दिव्यांग छात्रों के लिए छात्रवृत्ति है?**. The browser shows original evidence alongside translations. Click the short citation ID to open the source. The API includes the full chunk ID and collection date.
+Try **తెలంగాణలో రైతులకు బీమా పథకం ఉందా?** or **महाराष्ट्र में दिव्यांग छात्रों के लिए छात्रवृत्ति है?**. The browser shows original evidence alongside translations. Click the short citation ID to open the source. Each result shows the source section and collection date. The API also includes the full chunk ID.
 
 <!-- Demo GIF placeholder: replace with ![Telugu search, evidence and portal link](docs/demo.gif) after recording a synthetic session. -->
 
@@ -76,6 +76,10 @@ flowchart TD
 
 Copy `.env.example` to `.env` once if you need overrides. Set `USE_RERANKER=true` to load the [mMARCO reranker](https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1). Set `OLLAMA_MODEL=qwen2.5:3b` only after [starting Ollama](docs/DEPLOY.md). Model weights are excluded from Git.
 
+## Updating an existing checkout
+
+After pulling the latest files, stop the app, run the preparation and index build commands again, then restart the server. An older index will not include the updated citations. For Docker, rebuild the image.
+
 ## Dataset
 
 [51 starter entries](data/seeds/schemes.jsonl) contain 150 passages from 50 source URLs. There are 48 [MahaDBT](https://mahadbt.maharashtra.gov.in/) education listings, including department variants, two [Telangana initiatives](https://www.telangana.gov.in/government-initiatives/) and one entry from [Telangana's 2026 report, section 5.8.2](https://www.telangana.gov.in/wp-content/uploads/2026/08/Socio-Economic-Outlook-2026.pdf). Collection dates describe when the indexed source excerpts were read. They do not certify that a benefit is still available.
@@ -84,19 +88,19 @@ Run `python -m scheme_assistant.prepare --fetch` only after reviewing portal ter
 
 ## Results
 
-[Reproducible retrieval run](https://github.com/vallabh85/projects/actions/runs/49005508410) · [Summary CSV](evaluation/results/summary.csv) · [Per-question rankings](evaluation/results/top5.jsonl)
+[Reproduction run](https://github.com/vallabh85/projects/actions/runs/49080906913) · [Summary CSV](evaluation/results/context-summary.csv) · [Top five schemes per question](evaluation/results/context-top5.jsonl)
 
 | Retrieval variant | Recall@1 | Recall@3 | Recall@5 | MRR |
 | --- | ---: | ---: | ---: | ---: |
-| E5 and FAISS | 86.27% | 96.08% | 98.04% | 0.9110 |
-| **With metadata filtering** | **90.20%** | **98.04%** | **98.04%** | **0.9322** |
-| With filtering and cross-encoder | 82.35% | 94.12% | 98.04% | 0.8864 |
+| E5 and FAISS | 94.12% | 98.04% | 98.04% | 0.9616 |
+| With metadata filtering | 96.08% | 98.04% | 98.04% | 0.9714 |
+| With filtering and cross-encoder | 84.31% | 94.12% | 98.04% | 0.8995 |
 
-The filter ranked the intended scheme first for **46/51** prompts. Reranking reduced this to **42/51**, so it is optional. Filtered Recall@1 was 16/17 in English, 16/17 in Hindi and 14/17 in Telugu. These are 17 synthetic scenarios translated into three languages. They were used to choose defaults, not independently held out. One Telugu disability question ranked the correct entry 24th.
+The metadata filter ranked the intended entry first on **49/51** questions. The cross-encoder reached **43/51**. Filtered first-place hits were 17/17 in English, 17/17 in Hindi, 15/17 in Telugu. These 51 questions represent 17 synthetic scenarios translated into three languages. The examples informed development and are not an independent test of generalization.
 
-The [chunk experiment](evaluation/README.md) found the same Recall@5 for 6, 10 and 128 words. A 128-word cap preserves all original excerpts in 150 passages, compared with 208 passages at six words. Revisit this decision on full guidelines.
+**Application check.** Direct mode answered 46 questions and abstained on 5. The intended scheme appeared in the cards for **45/51** prompts. The audit matched 362/362 displayed excerpts to the local text, language entries and source URLs. This verifies attribution only. A page may be outdated or a translation may omit context.
 
-**End-to-end check.** In [direct mode](https://github.com/vallabh85/projects/actions/runs/49006303425), the app answered 46 questions and abstained on five. The intended entry appeared among the displayed cards for **45 of 51** questions. All 362 displayed claims matched their stored citations. This is an attribution check. See the [18-claim spot check](evaluation/results/claim-review.jsonl) for examples of missing context.
+The [evaluation guide](evaluation/README.md) compares the original and updated records, including the three chunk sizes. The current 128-word cap keeps the source excerpts together in 150 passages.
 
 ## Reproduce the checks
 

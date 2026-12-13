@@ -10,6 +10,38 @@ Run from the project folder in an activated environment after installing the sea
 python -m scheme_assistant.evaluate
 ```
 
+## December 13, 2026 · Benefit context update
+
+The same 51 questions were rerun after revising three Telangana benefits. The retrieval algorithm and labels stayed fixed. See [the run](https://github.com/vallabh85/projects/actions/runs/49080906913), [current scores](results/context-summary.csv) and [rankings](results/context-top5.jsonl). The original artifacts are retained below for comparison.
+
+- [Rythu Bima, section 5.8.2](https://www.telangana.gov.in/wp-content/uploads/2026/08/Socio-Economic-Outlook-2026.pdf#page=89) now includes the event that triggers the nominee payment.
+- [Cheyutha and Gruha Jyothi](https://www.telangana.gov.in/government-initiatives/) now specify the hospital network and the rule above the monthly electricity threshold respectively. The source does not give enough detail here to calculate a particular bill.
+- New checks verify that the qualifiers appear in English, Hindi and Telugu, and that source locations reach the displayed cards. The original [claim review](results/claim-review.jsonl) describes the earlier excerpts.
+
+### Current baseline window comparison
+
+| Word limit | Passages | Recall@1 | Recall@5 | MRR |
+| ---: | ---: | ---: | ---: | ---: |
+| 6 | 217 | 92.16% | 98.04% | 0.9489 |
+| 10 | 163 | 94.12% | 98.04% | 0.9616 |
+| 128 | 150 | 94.12% | 98.04% | 0.9616 |
+
+All three experimental limits use a two-word overlap. The 128-word cap avoids splitting a qualifier from the benefit it limits. Its default 12-word overlap in the app is unused because the source excerpts are shorter than the cap.
+
+### Changed ranks after metadata filtering
+
+| Scenario | Language | Before | After |
+| ---: | --- | ---: | ---: |
+| 1 | en | 3 | 1 |
+| 1 | hi | 3 | 1 |
+| 1 | te | 3 | 1 |
+
+The direct-mode app abstained on these scenario and language pairs: 6 en, 9 en, 10 te, 12 hi, 13 te. The positive-only sample cannot establish how often unrelated questions are rejected. Repeating the same examples during development makes this a regression check.
+
+## Original benchmark · December 12, 2026
+
+Use commit 774abea for the original retrieval results and 64331c1 for the original app audit. The commands above run on your current checkout.
+
 The script creates temporary indexes, logs the model revisions, and writes per-query traces and summaries under `evaluation/runs/`. The [recorded summary](results/summary.csv) and [128-word traces](results/top5.jsonl) come from [GitHub Actions run 49005508410](https://github.com/vallabh85/projects/actions/runs/49005508410) at commit `774abea`. The E5 revision is `fd1525a9fd15316a2d503bf26ab031a61d056e98` and the cross-encoder revision is `1427fd652930e4ba29e8149678df786c240d8825`. The second revision was pinned after the first run. Use the run artifact for all window sizes.
 
 1. Search all passages with the same E5 encoder and FAISS inner product. No profile or language model sees the expected labels.
@@ -49,4 +81,4 @@ The [integration run](https://github.com/vallabh85/projects/actions/runs/4900630
 
 The mechanical check found 362/362 displayed claims linked to matching stored text, language entry, section, URL and scheme ID. This checks consistency within the app. It cannot verify external truth.
 
-For a narrower **claim faithfulness spot check**, the [review log](results/claim-review.jsonl) covers the target scheme cards for groups 1–3 in all three languages, with one eligibility fragment and one benefit per card. The 18 displayed fragments conveyed the same basic information as the cited excerpts, including age, amount and monthly limits. This was an AI-assisted comparison against the source wording, **not an independent human rating**. It covers six distinct source fragments and should not be extrapolated. The answers are incomplete. For example, the insurance payment excerpt lacks the triggering event and the treatment excerpt omits the empanelled-hospital restriction. Those contextual gaps matter even when wording matches. Treat these as leads for verification and never as standalone application instructions.
+For a narrower **claim faithfulness spot check**, the [review log](results/claim-review.jsonl) covers the target scheme cards for groups 1–3 in all three languages, with one eligibility fragment and one benefit per card. The 18 displayed fragments conveyed the same basic information as the cited excerpts, including age, amount and monthly limits. This was an AI-assisted comparison against the source wording, **not an independent human rating**. It covers six distinct source fragments and should not be extrapolated. The original answers were incomplete. For example, the original insurance payment excerpt lacked the triggering event and the treatment excerpt omitted the empanelled-hospital restriction. Those contextual gaps matter even when wording matches. Treat these as leads for verification and never as standalone application instructions.

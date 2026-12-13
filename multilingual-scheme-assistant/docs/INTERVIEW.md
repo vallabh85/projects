@@ -2,10 +2,12 @@
 
 Use these statements after reproducing the run and explaining the code yourself. Describe the work as AI-assisted and distinguish what you implemented, reviewed and learned. Do not claim an enrollment outcome, production traffic or independently verified eligibility.
 
+The December 13 [regression run](../evaluation/README.md) reuses the development questions. The change in rank is specific to this set.
+
 ## Three resume bullets
 
 - Built a multilingual scheme discovery prototype with FastAPI, Gradio, multilingual E5 and FAISS, indexing 150 evidence passages from 51 partial government program entries.
-- Evaluated 51 synthetic prompts across English, Hindi and Telugu. Improved first-result recall from 86.3% to 90.2% with metadata filtering and kept cross-encoder reranking optional after its MRR fell to 0.886.
+- Evaluated 51 synthetic prompts across English, Hindi and Telugu. Improved first-result recall from 94.1% to 96.1% with metadata filtering and kept cross-encoder reranking optional after its MRR fell to 0.900.
 - Automated Docker and API checks plus citation tracing for 362 displayed claims across 46 answered prompts, linking each excerpt to a source URL and chunk ID.
 
 ## Two-minute pitch
@@ -16,7 +18,7 @@ I built Scheme Atlas with AI assistance. I started with 51 partial scheme entrie
 
 Multilingual E5 maps the question and the passages into the same 384-dimensional space. FAISS compares normalized vectors. At just 150 passages, exact search is simple and removes approximate indexing as a source of error. I also added optional local model support for translation, structured profile extraction and selecting the evidence to show first. The final claims come from a controlled set of excerpts and translations.
 
-The interesting result was that a more complicated pipeline did worse. On 17 scenarios expressed in three languages, metadata filtering put the intended scheme first on 46 of 51 prompts. Adding a cross-encoder reduced that to 42. I kept filtering as the default and documented a Telugu query where the target ranked 24th.
+The interesting result was that a more complicated pipeline did worse. On 17 scenarios expressed in three languages, metadata filtering put the intended scheme first on 49 of 51 prompts. Adding a cross-encoder reduced that to 43. I kept filtering as the default and documented a Telugu query where the target ranked 24th.
 
 The app shows sources and can decline to answer. I checked that displayed claims point to the right stored passages. That doesn't guarantee that every translation is correct or that a rule is current. The dataset is heavily weighted toward education. My next step would be to add complete Telangana and central scheme documents, then run a blind evaluation with fluent reviewers and questions outside the catalog.
 
@@ -31,7 +33,7 @@ The app shows sources and can decline to answer. I checked that displayed claims
 7. **Why count unique schemes?** A single scheme could have eligibility, benefits and document passages in the first three positions. Counting its first occurrence aligns the metric with the user's goal of finding programs. Evidence retrieval needs a separate section-level metric.
 8. **How do you handle an unknown state?** The rule-based path recognizes only the covered states. Ambiguous mentions leave the filter open. A more complete system should explicitly flag unsupported states, handle aliases and separate residence from study location.
 9. **Why did the cross-encoder hurt?** It changed the order of short, similar passages. Domain mismatch and missing context are plausible explanations. I cannot prove the cause from this small set. I would inspect pair scores, increase contextual evidence and test on held-out groups.
-10. **Why keep 128 words when six scored better?** Six won one extra top position but added 58 passages and broke some conditions across boundaries. All sizes tied at Recall@5. The larger cap keeps the current quotes intact and simplifies attribution. Longer documents may change that choice.
+10. **Why keep a 128-word limit?** A six-word limit lost one first-place hit and added 67 passages, splitting some conditions across boundaries. All sizes tied at Recall@5. The larger cap keeps the current quotes intact and simplifies attribution. Longer documents may change that choice.
 11. **How do you reduce hallucinations?** The local model must choose a known ID and a section. Code supplies the claim, URL and excerpt from the stored source. Unknown selections are rejected. Missing paperwork is reported as unknown.
 12. **How is faithfulness different from recall?** Recall asks whether we found the right program. Faithfulness asks whether a claim follows from its cited source. A wrong scheme can have perfectly copied evidence. Matching text alone cannot validate a translated interpretation.
 13. **What happens if someone shares sensitive details?** Keep descriptions short, avoid collecting identifiers and use local inference. The project does not save profiles. Browser history, server infrastructure or logs outside the app may still retain data. Public rollout would require explicit privacy review.
