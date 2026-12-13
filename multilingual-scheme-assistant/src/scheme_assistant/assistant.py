@@ -68,6 +68,7 @@ class Assistant:
             claims.append({
                 "section": row["section"], "label": copy[row["section"]],
                 "text": translation, "quote": quote, "chunk_id": row["chunk_id"],
+                "locators": row.get("locators", []),
                 "url": row["source_url"], "collected": row["date_scraped"],
             })
         if warning:

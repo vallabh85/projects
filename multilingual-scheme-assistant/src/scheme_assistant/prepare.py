@@ -53,11 +53,10 @@ def chunks(record: Scheme, size: int, overlap: int) -> Iterator[dict]:
     """Keep each passage within one source, section and scheme."""
     for source in record.sources:
         for section in SECTIONS:
-            quotes = dict.fromkeys(
-                clean(f.quote) for f in getattr(record, section)
-                if f.source_id == source.source_id
-            )
-            body = " ".join(quotes)
+            facts = [f for f in getattr(record, section)
+                     if f.source_id == source.source_id]
+            body = " ".join(dict.fromkeys(clean(f.quote) for f in facts))
+            locators = list(dict.fromkeys(f.locator for f in facts))
             for offset, passage in windows(body, size, overlap):
                 key = [record.scheme_id, source.source_id, section, size, overlap,
                        offset, passage, str(source.source_url)]
@@ -72,6 +71,7 @@ def chunks(record: Scheme, size: int, overlap: int) -> Iterator[dict]:
                     "review_status": record.review_status,
                     "section": section,
                     **source.model_dump(mode="json"),
+                    "locators": locators,
                     "word_offset": offset,
                     "word_limit": size,
                     "overlap": overlap,

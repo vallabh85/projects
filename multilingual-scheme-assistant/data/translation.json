@@ -415,24 +415,24 @@
     "hi": "कम आय वाले परिवार और राशन कार्ड धारक",
     "te": "తక్కువ ఆదాయ కుటుంబాలు, రేషన్ కార్డుదారులు"
   },
-  "free electricity up to 200 units per month": {
-    "hi": "महीने में 200 यूनिट तक मुफ्त बिजली",
-    "te": "నెలకు 200 యూనిట్ల వరకు ఉచిత విద్యుత్"
-  },
   "Economically backward sections": {
     "hi": "आर्थिक रूप से पिछड़े वर्ग",
     "te": "ఆర్థికంగా వెనుకబడిన వర్గాలు"
-  },
-  "free corporate medical treatment": {
-    "hi": "निःशुल्क कॉर्पोरेट अस्पताल उपचार",
-    "te": "కార్పొరేట్ ఆసుపత్రిలో ఉచిత చికిత్స"
   },
   "landholding farmers aged 18 to 59 years": {
     "hi": "18 से 59 वर्ष के जमीन वाले किसान",
     "te": "18 నుంచి 59 ఏళ్ల వయస్సు గల భూమి ఉన్న రైతులు"
   },
-  "Rs. 5.00 lakh is paid to the designated nominee": {
-    "hi": "नामित व्यक्ति को ₹5 लाख का भुगतान",
-    "te": "నామినీకి ₹5 లక్షల చెల్లింపు"
+  "free electricity up to 200 units per month to eligible households. Any consumption exceeding 200 units will be charged at the regular tariff.": {
+    "hi": "पात्र परिवारों को महीने में 200 यूनिट तक बिजली मुफ्त मिलती है। 200 यूनिट से ज़्यादा खपत पर सामान्य दर लागू होती है।",
+    "te": "అర్హత ఉన్న కుటుంబాలకు నెలకు 200 యూనిట్ల వరకు ఉచిత విద్యుత్. 200 యూనిట్లు దాటిన వినియోగానికి సాధారణ ధర వర్తిస్తుంది."
+  },
+  "free corporate medical treatment in all empanelled hospitals": {
+    "hi": "योजना के पैनल में शामिल अस्पतालों में निःशुल्क कॉर्पोरेट चिकित्सा उपचार।",
+    "te": "పథకం జాబితాలో ఉన్న ఆసుపత్రుల్లో ఉచిత కార్పొరేట్ వైద్య చికిత్స."
+  },
+  "In the event of the untimely death of an insured farmer, an insurance amount of Rs. 5.00 lakh is paid to the designated nominee.": {
+    "hi": "बीमित किसान की असामयिक मृत्यु पर नामित व्यक्ति को ₹5 लाख मिलते हैं।",
+    "te": "బీమా ఉన్న రైతు అకాల మరణం చెందితే నామినీకి ₹5 లక్షలు చెల్లిస్తారు."
   }
 }

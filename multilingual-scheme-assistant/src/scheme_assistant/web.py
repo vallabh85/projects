@@ -92,6 +92,8 @@ def display(query: str, language: str) -> str:
                 f"<p><b>{escape(claim['label'])}</b> · {escape(claim['text'])} "
                 f"<a href='{escape(claim['url'])}' target='_blank' rel='noopener noreferrer'>"
                 f"[{claim['chunk_id'][:8]} ↗]</a></p>"
+                f"<small>{escape(' · '.join(claim['locators']))}"
+                f" · {escape(claim['collected'])}</small>"
             )
             if claim["text"] != claim["quote"]:
                 parts.append(f"<blockquote>{escape(claim['quote'])}</blockquote>")
