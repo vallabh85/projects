@@ -32,11 +32,10 @@ jobs:
       - name: Check 50 synchronized rounds against committed rows
         run: npm run race
       - name: Install development tools
-        run: npm install --ignore-scripts --no-audit --no-fund
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Check strict TypeScript types
         run: npm run typecheck
       - name: Exercise two independent Chromium sessions
-        if: success() || failure()
         env:
           PREVIEW_DIR: previews
         run: |
@@ -46,17 +45,13 @@ jobs:
             npx playwright install chromium --only-shell
           fi
           npm run test:ui
-      - name: Store synthetic UI previews and development dependency versions
-        if: success() || failure()
+      - name: Store synthetic UI previews
         uses: actions/upload-artifact@v4
         with:
           name: seatlock-previews
-          path: |
-            seatlock/previews/
-            seatlock/package-lock.json
+          path: seatlock/previews/
           retention-days: 5
       - name: Smoke-test the container
-        if: success() || failure()
         run: |
           docker build -t seatlock .
           docker run --rm -d --name seatlock-ci -p 127.0.0.1:3310:3000 seatlock

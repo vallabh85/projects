@@ -9,11 +9,7 @@ export function seed(store: Store) {
      "E2 E3 E8 E9 F5 F6", "F11 F12 G1 G2 G8 G9", "H4 H5 H6 H7 H10 H11"],
     ["A7 B9 C4 C5 C6", "D2 D3 E5 E6 F8", "G12 H3 H4 H5"],
   ];
-  for (const [i, show] of SHOWS.entries()) {
-    for (const [j, group] of groups[i].entries()) {
-      const owner = "demo-" + show.id + "-" + j;
-      const { reservation } = store.hold(owner, "fixture-v1", show.id, group.split(" "));
-      store.transition(owner, reservation.id, "confirm");
-    }
-  }
+  store.seedIfEmpty(SHOWS.flatMap((show, i) =>
+    groups[i].map(group => ({ show: show.id, seats: group.split(" ") })),
+  ));
 }

@@ -149,3 +149,22 @@ test("demo seed remains stable across repeated launches", t => {
   assert.equal(first.seats.length, 96);
   assert.deepEqual(first.suggestions[1], ["E6", "E7"]);
 });
+
+test("turning on demo data after real activity never replaces existing reservations", t => {
+  const { store, hold, view } = fixture(t);
+  hold(["A3"]);
+  seed(store);
+  assert.deepEqual(view().hold?.seats, ["A3"]);
+  assert.equal(view().seats.filter(s => s.state === "booked").length, 0);
+});
+
+test("the database rejects duplicate claims and rolls back a failed batch", t => {
+  const { store, view } = fixture(t);
+  assert.throws(() => store.seedIfEmpty([
+    { show: "evening", seats: ["E6", "E7"] },
+    { show: "evening", seats: ["D3", "E7"] },
+  ]), /UNIQUE constraint failed/);
+  assert.ok(view().seats.every(s => s.state === "available"));
+  seed(store);
+  assert.ok(view().seats.some(s => s.state === "booked"));
+});

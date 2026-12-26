@@ -87,21 +87,38 @@ export class Store {
         throw new BookingError(409, "seat_taken", `Seats unavailable (${conflict}). Pick again.`);
       }
 
-      const id = randomUUID();
-      const expiresAt = now + HOLD_MS;
-      this.db.prepare(`
-        INSERT INTO reservations
-        (id, owner, request_key, show_id, seat_list, total, state, created_at, expires_at)
-        VALUES (?, ?, ?, ?, ?, ?, 'held', ?, ?)
-      `).run(id, owner, key, show, list, total, now, expiresAt);
-      const insert = this.db.prepare(
-        "INSERT INTO claims (show_id, seat, reservation_id) VALUES (?, ?, ?)",
-      );
-      for (const seat of seats) insert.run(show, seat, id);
-      return {
-        reservation: { id, showId: show, seats, total, state: "held" as const, expiresAt },
-        replay: false,
-      };
+      const reservation = this.insert(owner, key, show, { seats, total }, "held", now);
+      return { reservation, replay: false };
+    });
+  }
+
+  private insert(
+    owner: string, key: string, show: string, choice: ReturnType<typeof selection>,
+    state: "held" | "booked", now: number,
+  ) {
+    const { seats, total } = choice;
+    const id = randomUUID();
+    const expiresAt = now + HOLD_MS;
+    this.db.prepare(`
+      INSERT INTO reservations
+      (id, owner, request_key, show_id, seat_list, total, state, created_at, expires_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `).run(id, owner, key, show, JSON.stringify(seats), total, state, now, expiresAt);
+    const insert = this.db.prepare(
+      "INSERT INTO claims (show_id, seat, reservation_id) VALUES (?, ?, ?)",
+    );
+    for (const seat of seats) insert.run(show, seat, id);
+    return { id, showId: show, seats, total, state, expiresAt };
+  }
+
+  /** Load the entire sample programme atomically, and only into an unused database. */
+  seedIfEmpty(groups: { show: string; seats: string[] }[]) {
+    this.transaction(true, now => {
+      if (this.db.prepare("SELECT 1 FROM reservations LIMIT 1").get()) return;
+      for (const [i, group] of groups.entries()) {
+        checkShow(group.show);
+        this.insert("demo", "fixture-" + i, group.show, selection(group.seats), "booked", now);
+      }
     });
   }
 

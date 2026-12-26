@@ -65,7 +65,10 @@ try {
   await mobile.click("#modal-action");
   await desktop.waitForSelector("#seat-E6.booked");
   await desktop.click("#show-late");
-  await desktop.waitForSelector("#seat-E6.available");
+  await desktop.waitForSelector('#show-late[aria-pressed="true"]');
+  // E6 is already sold at the late show. Its neighbour E7 is free there.
+  await desktop.waitForSelector("#seat-E6.booked");
+  await desktop.waitForSelector("#seat-E7.available");
   await desktop.click("#plus");
   await desktop.click("#suggest");
   assert.equal(await desktop.locator(".selected.seat").count(), 3);
