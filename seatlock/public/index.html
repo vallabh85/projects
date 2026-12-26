@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SeatLock · The Last Signal</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="ticket" viewBox="0 0 24 24"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4zM15 5v2m0 4v2m0 4v2"/></symbol>
+    <symbol id="lab" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v6L4 18q-1 3 2 3h12q3 0 2-3l-6-9V3M8 13q2-1 4 0t4 0"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="m10 5 2.5 7 6.5 2-6.5 2.5L10 23l-2.5-6.5L1 14l6.5-2zM19 1v7m-3.5-3.5h7"/></symbol>
+    <symbol id="timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2m-5-13h4"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+  <header><nav class="wrap" aria-label="Cinema">
+    <a class="brand" href="/"><img src="/icon.svg" alt="" width="35" height="35">SeatLock</a>
+    <button id="tickets"><svg><use href="#ticket"/></svg>My tickets<span id="count" hidden></span></button>
+    <button id="race"><svg><use href="#lab"/></svg>Race lab</button>
+  </nav></header>
+  <main class="wrap">
+    <section class="hero" aria-label="Featured film">
+      <p class="eyebrow">Now showing</p>
+      <h1>The Last Signal</h1>
+      <div class="meta">Sci-fi thriller <i></i> 2h 14m <i></i> English <span>2D</span></div>
+    </section>
+    <div id="notice" role="status" hidden></div>
+    <div class="layout">
+      <section class="panel auditorium" aria-labelledby="pick-title">
+        <div class="line">
+          <h2 id="pick-title">Choose your seats</h2>
+          <span id="available">Connecting…</span>
+        </div>
+        <div class="legend">
+          <span><b></b>Available</span><span><b class="selected"></b>Selected</span>
+          <span><b class="held"></b>Held</span><span><b class="booked"></b>Booked</span>
+        </div>
+        <div class="screen">
+          <svg viewBox="0 0 520 30" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="shine" x2="0" y2="1"><stop stop-color="#c8d3e6" stop-opacity=".52"/><stop offset="1" stop-color="#f4f6fa" stop-opacity="0"/></linearGradient></defs>
+            <path fill="url(#shine)" d="M1 13 Q260 -9 519 13 L488 30 H32Z"/>
+            <path stroke="#91a1b9" stroke-width="2.5" fill="none" d="M1 13 Q260 -9 519 13"/>
+          </svg>
+          <span>Screen</span>
+        </div>
+        <div id="map" aria-label="Screen 2 seat map"></div>
+      </section>
+      <aside class="panel summary" aria-labelledby="details">
+        <h2 id="details">Booking details</h2>
+        <p class="venue"><svg><use href="#pin"/></svg>Orion Cinemas, Hyderabad</p>
+        <div class="line label"><span>Showtime</span><span>Screen 2</span></div>
+        <div id="times" role="group" aria-label="Showtime"></div>
+        <div id="picker">
+          <div class="label">Find seats together</div>
+          <div class="line controls">
+            <div class="stepper">
+              <button id="minus" disabled aria-label="Fewer seats">−</button>
+              <output id="size" aria-label="Group size">2</output>
+              <button id="plus" disabled aria-label="More seats">+</button>
+            </div>
+            <button id="suggest" disabled><svg><use href="#spark"/></svg>Auto-pick</button>
+          </div>
+        </div>
+        <div id="timer-box" hidden>
+          <div class="line"><span><svg><use href="#timer"/></svg>Held for you</span><strong id="timer"></strong></div>
+          Confirm before the countdown ends.
+        </div>
+        <div class="label line"><span id="seat-title">Your seats</span><button id="clear" hidden>Clear</button></div>
+        <div id="chosen" aria-live="polite">Select on the map or use auto-pick.</div>
+        <div class="line total"><strong>Total</strong><strong id="total">₹0</strong></div>
+        <button class="primary" id="submit" disabled><span id="action">Hold seats</span><svg><use href="#arrow"/></svg></button>
+        <button id="release" hidden>Release seats</button>
+        <p class="hint" id="hint">Holds last 2 minutes. No payment required.</p>
+      </aside>
+    </div>
+    <footer><span>SeatLock &nbsp; / &nbsp; Demo cinema</span><span id="sync">Checking availability…</span></footer>
+  </main>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div class="line">
+      <h2 id="modal-title"></h2>
+      <button class="icon" id="dismiss" aria-label="Close"><svg><use href="#close"/></svg></button>
+    </div>
+    <div id="content"></div>
+    <button class="primary" id="modal-action">Done</button>
+  </dialog>
+  <noscript>Enable JavaScript to view the seating plan.</noscript>
+</body>
+</html>

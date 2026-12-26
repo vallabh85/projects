@@ -1,0 +1,56 @@
+name: SeatLock checks
+on:
+  push:
+    paths:
+      - 'seatlock/**'
+      - '.github/workflows/seatlock.yml'
+  pull_request:
+    paths:
+      - 'seatlock/**'
+      - '.github/workflows/seatlock.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: seatlock
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Unit, HTTP and worker tests
+        run: npm test
+      - name: Check 50 synchronized rounds against committed rows
+        run: npm run race
+      - name: Install development tools
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Exercise two independent Chromium sessions
+        env:
+          PREVIEW_DIR: previews
+        run: |
+          npx playwright install chromium --only-shell
+          npm run test:ui
+      - name: Store synthetic UI previews
+        uses: actions/upload-artifact@v4
+        with:
+          name: seatlock-previews
+          path: seatlock/previews/
+          retention-days: 5
+      - name: Check strict TypeScript types
+        run: npm run typecheck
+      - name: Smoke-test the container
+        run: |
+          docker build -t seatlock .
+          docker run --rm -d --name seatlock-ci -p 127.0.0.1:3310:3000 seatlock
+          trap 'docker stop seatlock-ci' EXIT
+          curl --retry 8 --retry-delay 1 --retry-all-errors --fail http://127.0.0.1:3310/healthz
+          curl --fail --silent http://127.0.0.1:3310/api/shows/evening | grep -q '"E6"'

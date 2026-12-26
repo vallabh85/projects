@@ -1,0 +1,22 @@
+{
+  "name": "seatlock",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Transactional cinema seat reservations with a repeatable concurrency lab",
+  "type": "module",
+  "engines": {
+    "node": ">=24.12.0"
+  },
+  "scripts": {
+    "start": "node src/server.ts",
+    "test": "node --test test/*.test.ts",
+    "race": "node tools/race.ts",
+    "typecheck": "tsc --noEmit",
+    "test:ui": "node test/browser.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "typescript": "5.9.3",
+    "playwright": "1.57.0"
+  }
+}
