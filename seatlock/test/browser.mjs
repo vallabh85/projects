@@ -35,7 +35,7 @@ async function capture(page, name) {
 }
 
 try {
-  browser = await chromium.launch();
+  browser = await chromium.launch({ executablePath: process.env.CHROME_BIN });
   const desktop = await open(1320, 970);
   const mobile = await open(390, 844);
   await desktop.click("#suggest");
