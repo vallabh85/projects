@@ -1,0 +1,10 @@
+*.json text eol=lf
+*.csv text eol=lf
+*.js text eol=lf
+*.cjs text eol=lf
+*.html text eol=lf
+*.svg text eol=lf
+*.css text eol=lf
+*.png binary
+FaultLine.html linguist-generated=true
+results/* linguist-generated=true

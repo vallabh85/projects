@@ -13,6 +13,7 @@ from zipfile import BadZipFile, ZipFile
 
 URL = "https://archive.ics.uci.edu/static/public/601/ai4i+2020+predictive+maintenance+dataset.zip"
 DEST = Path(__file__).resolve().parents[1] / "data" / "ai4i2020.csv"
+SHA256 = "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e"
 COLUMNS = [
     "UDI", "Product ID", "Type", "Air temperature [K]", "Process temperature [K]",
     "Rotational speed [rpm]", "Torque [Nm]", "Tool wear [min]", "Machine failure",
@@ -33,7 +34,10 @@ def validate(raw: bytes) -> str:
             raise ValueError(f"Non-binary outcome at {count}")
     if count != 10_000:
         raise ValueError(f"Expected 10,000 observations, found {count}")
-    return hashlib.sha256(raw).hexdigest()
+    digest = hashlib.sha256(raw).hexdigest()
+    if digest != SHA256:
+        raise ValueError("Dataset changed. Review the upstream file before retraining.")
+    return digest
 
 
 def download() -> bytes:

@@ -28,13 +28,36 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Validate the UCI source
-        run: python tools/fetch_data.py
-      - name: Retain the exact input for reproducibility
-        uses: actions/upload-artifact@v4
+      - uses: actions/setup-node@v4
         with:
-          name: ai4i-input
-          path: |
-            faultline/data/ai4i2020.csv
-            faultline/data/README.md
+          node-version: '24'
+      - name: Verify browser math and all 2,000 published scores
+        run: node --test tests/engine.test.cjs
+      - name: Install training and browser dependencies
+        run: python -m pip install -r requirements.txt playwright==1.57.0
+      - name: Run the standalone file offline on two screen sizes
+        env:
+          PREVIEW_DIR: build/previews
+        run: |
+          if ! command -v google-chrome > /dev/null; then
+            python -m playwright install chromium --only-shell
+          fi
+          python tests/browser.py
+      - name: Attach synthetic previews
+        uses: actions/upload-artifact@v4
+        if: success() || failure()
+        with:
+          name: faultline-previews
+          path: faultline/build/previews/
           retention-days: 5
+      - name: Validate the UCI source and run leakage tests
+        if: success() || failure()
+        run: |
+          python tools/fetch_data.py
+          python -m unittest discover -s tests -v
+      - name: Retrain all models and verify published metrics
+        if: success() || failure()
+        run: |
+          python -m src.build --out build/reproduced
+          diff -u results/metrics.json build/reproduced/results/metrics.json
+          diff -q results/predictions.csv build/reproduced/results/predictions.csv

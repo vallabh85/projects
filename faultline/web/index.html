@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>FaultLine • Machine failure lab</title>
+  <style>{{STYLE}}</style>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="controls" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h10m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+    <symbol id="bars" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-5m5 5V4m5 12V8"/></symbol>
+    <symbol id="undo" viewBox="0 0 24 24"><path d="M4 5v6h6m-6 0a8 8 0 1 1 2 7"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="alert" viewBox="0 0 24 24"><path d="m12 3 10 17H2Zm0 6v4m0 3v.25"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap top">
+      <div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" fill="#103e39" rx="10"/><path d="M5 20h6l4-11 5 19 4-14 2 6h5" stroke="#98f5cd" stroke-width="2.8" fill="none" stroke-linejoin="round"/></svg>FaultLine</div>
+      <nav aria-label="Workspace">
+        <button id="simTab" aria-pressed="true"><svg><use href="#controls"/></svg>Simulator</button>
+        <button id="evalTab" aria-pressed="false"><svg><use href="#bars"/></svg>Evaluation</button>
+      </nav>
+      <span class="offline"><i></i>Offline model</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="sim">
+      <div class="lead">
+        <div><h1>Failure simulator</h1><p>Adjust a sensor to see how it changes the model’s score.</p></div>
+        <label class="pick">Test case
+          <select id="example" aria-label="Load a test case">
+            <option value="8847">#8847 · Detected failure</option>
+            <option value="8691">#8691 · Missed failure</option>
+            <option value="9497">#9497 · False alarm</option>
+            <option value="8001">#8001 · Normal reading</option>
+          </select>
+        </label>
+      </div>
+      <div class="sim-grid">
+        <section class="panel sensors">
+          <div class="row"><h2>Sensor inputs</h2><button id="reset" class="link"><svg><use href="#undo"/></svg>Reset</button></div>
+          <fieldset><legend>Product grade</legend>
+            <div class="grades"><button data-grade="L">Low</button><button data-grade="M">Medium</button><button data-grade="H">High</button></div>
+          </fieldset>
+          <div id="sensorList"></div>
+          <div class="caption" id="ground"></div>
+        </section>
+        <div class="right">
+          <section class="panel hero">
+            {{MOTOR}}
+            <div class="hero-inner">
+              <div class="kicker">Failure score</div>
+              <div class="score"><strong id="score">—</strong><span>/ 100</span></div>
+              <span id="status" role="status"></span>
+              <button class="thresholdLink">Threshold <span id="limit"></span><svg><use href="#right"/></svg></button>
+            </div>
+          </section>
+          <section class="panel impact">
+            <div class="row"><h2>What changed the score?</h2><button class="link" id="explain">How it works</button></div>
+            <p id="relative"></p>
+            <div id="drivers"></div>
+            <div class="row legend"><span><i></i>Raises score</span><span><i></i>Lowers score</span><span>Score points</span></div>
+          </section>
+        </div>
+      </div>
+      <p class="fine">This score describes a synthetic observation. It is not a calibrated probability or a forecast of time to failure.</p>
+    </section>
+    <section id="evaluation" hidden>
+      <div class="lead">
+        <div><h1>Model evaluation</h1><p>Explore the trade-off between catching failures and raising false alarms.</p></div>
+        <span class="sample">2,000 test records &nbsp; · &nbsp; 39 failures</span>
+      </div>
+      <div class="report-grid">
+        <section class="panel operating">
+          <div class="row"><h2>Alert threshold</h2><output id="cutValue" for="cut"></output></div>
+          <input type="range" id="cut" aria-label="Alert threshold out of 100" min="0" max="100" step="0.01">
+          <div class="row ends"><span>0 · More alerts</span><span>100 · Fewer alerts</span></div>
+          <div class="presets">
+            <button id="tuned">Validation F2</button><button id="half">50-point baseline</button>
+          </div>
+          <div class="metrics">
+            <div>Precision<strong id="precision"></strong></div>
+            <div>Recall<strong id="recall"></strong></div>
+          </div>
+          <p>Moving the threshold updates both tabs. The comparison below keeps the original validation settings.</p>
+        </section>
+        <section class="panel confusion">
+          <div class="row"><h2>Prediction outcomes</h2><span id="alerts"></span></div>
+          <div class="matrix">
+            <button data-group="tp"><strong></strong>Failures caught</button>
+            <button data-group="fn"><strong></strong>Missed failures</button>
+            <button data-group="fp"><strong></strong>False alarms</button>
+            <button data-group="tn"><strong></strong>Correct clears</button>
+          </div>
+          <p>Select a count to inspect a matching observation in the simulator.</p>
+        </section>
+      </div>
+      <section class="panel comparison">
+        <h2>Model comparison</h2>
+        <p>Ordered split · 6,000 training, 2,000 validation, 2,000 test observations</p>
+        <div class="tableWrap">
+          <table><thead><tr><th>Model</th><th>Avg. precision</th><th>Precision</th><th>Recall</th><th>False alarms</th><th>Misses</th></tr></thead>
+          <tbody id="models"></tbody></table>
+        </div>
+        <p>The constant model clears every case. Learned models use their own validation F2 cutoffs. Average precision summarizes the ranking across thresholds.</p>
+      </section>
+    </section>
+    <noscript>Enable JavaScript to run the local model.</noscript>
+  </main>
+  <footer class="wrap">
+    <span>FaultLine &nbsp; / &nbsp; Educational demo only</span>
+    <span>Adapted from <a href="https://doi.org/10.24432/C5HS5C">AI4I 2020</a> · UCI Machine Learning Repository · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+  </footer>
+  <dialog id="details" aria-labelledby="method">
+    <h2 id="method">Reading the breakdown</h2>
+    <p>The model checks 100 short decision trees. It uses five sensor readings, product grade and three measurements calculated from those inputs.</p>
+    <p>Each bar shows how much one input changes the score compared with a typical training record. The calculation considers all 64 combinations of the six inputs, sharing the effect of interactions using Shapley values.</p>
+    <p>These contributions explain the model’s behaviour relative to a single reference. They do not identify a physical cause. Some combinations may be unrealistic.</p>
+    <button class="solid" id="done">Got it</button>
+  </dialog>
+  <script id="data" type="application/json">{{BUNDLE}}</script>
+  <script>{{ENGINE}}</script>
+  <script>{{APP}}</script>
+</body>
+</html>
