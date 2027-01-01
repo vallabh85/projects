@@ -2,7 +2,7 @@
 
 FaultLine uses the **[AI4I 2020 Predictive Maintenance Dataset](https://doi.org/10.24432/C5HS5C)**, UCI Machine Learning Repository (2020), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [source catalogue](https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset) describes the simulation and its failure modes. See also S. Matzka, *Explainable Artificial Intelligence for Predictive Maintenance Applications* (2020).
 
-Run `python tools/fetch_data.py` from the project directory. The downloader reads only the named CSV member of the official archive. It verifies the header, ordered identifiers, row count and binary labels before writing the original bytes. The training data stays out of Git.
+Run `python tools/fetch_data.py` from the project directory. The downloader reads only the named CSV member of the official archive. It verifies the header, ordered identifiers, row count, binary labels and SHA-256 checksum before writing the original bytes. The training data stays out of Git.
 
 ## Evaluation contract
 
