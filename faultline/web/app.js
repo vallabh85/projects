@@ -166,9 +166,13 @@
   for (const { name, test } of results.models) {
     const row = make("tr");
     for (const cell of [
-      name, test.average_precision.toFixed(3), test.tp + test.fp ? percent(test.precision) : "—",
+      name, test.average_precision.toFixed(4), test.tp + test.fp ? percent(test.precision) : "—",
       percent(test.recall), test.fp, test.fn,
-    ]) row.append(make("td", cell));
+    ]) {
+      const td = make("td", cell);
+      td.dataset.label = document.querySelectorAll("thead th")[row.children.length].textContent;
+      row.append(td);
+    }
     $("models").append(row);
   }
   for (const button of document.querySelectorAll("[data-group]")) {

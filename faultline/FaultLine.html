@@ -162,6 +162,21 @@ tbody tr:last-child { background: #eaf6f1; font-weight: 600; color: #0b5e51; }
   .sensor input { margin-top: 5px; }
   footer { flex-direction: column; align-items: flex-start; gap: 9px; }
 }
+@media (max-width: 785px) {
+  .tableWrap { overflow: visible; }
+  thead { position: absolute; clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden; }
+  table, tbody { display: block; }
+  tbody tr {
+    display: grid; grid-template-columns: 1.3fr 1fr .8fr; padding: 14px 12px;
+    border-bottom: 1px solid var(--line); gap: 12px 8px;
+  }
+  td { display: block; text-align: left; border: none; padding: 0; }
+  td:first-child { grid-column: 1 / -1; font-weight: 700; }
+  td:not(:first-child)::before {
+    content: attr(data-label); display: block; color: var(--muted); margin-bottom: 1px;
+    font-size: 11px; font-weight: 500;
+  }
+}
 @media (max-width: 510px) {
   nav svg { display: none; }
   .brand { font-size: 20px; }
@@ -624,9 +639,13 @@ if (typeof module !== "undefined") module.exports = FaultLine;
   for (const { name, test } of results.models) {
     const row = make("tr");
     for (const cell of [
-      name, test.average_precision.toFixed(3), test.tp + test.fp ? percent(test.precision) : "—",
+      name, test.average_precision.toFixed(4), test.tp + test.fp ? percent(test.precision) : "—",
       percent(test.recall), test.fp, test.fn,
-    ]) row.append(make("td", cell));
+    ]) {
+      const td = make("td", cell);
+      td.dataset.label = document.querySelectorAll("thead th")[row.children.length].textContent;
+      row.append(td);
+    }
     $("models").append(row);
   }
   for (const button of document.querySelectorAll("[data-group]")) {

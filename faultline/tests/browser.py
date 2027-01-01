@@ -46,6 +46,9 @@ def verify(page: Page, width: int) -> None:
     assert page.inner_text('[data-group="fn"] strong') == "9"
     assert page.inner_text('[data-group="fp"] strong') == "24"
     assert page.inner_text("#recall") == "76.9%"
+    assert page.locator("#models tr:first-child td:nth-child(2)").inner_text() == "0.0195"
+    if width < 500:
+        assert page.locator(".tableWrap").evaluate("(e) => e.scrollWidth <= e.clientWidth")
     preview(page, name + "-evaluation")
     page.click("#half")
     assert page.inner_text('[data-group="fp"] strong') == "1"
